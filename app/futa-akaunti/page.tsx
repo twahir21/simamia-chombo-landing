@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Futa akaunti | Delete account",
   description:
     "Omba kufuta akaunti yako ya Simamia Chombo na taarifa zake. Request deletion of your Simamia Chombo account and data.",
+  alternates: { canonical: "/futa-akaunti" },
 };
 
 const SUBJECT = "Ombi la kufuta akaunti - Simamia Chombo";

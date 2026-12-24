@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { FinalCta } from "../../_components/closing";
 import { Cta } from "../../_components/motion-ui";
 import { NextFeature } from "../../_components/next-feature";
+import { FeatureBreadcrumbs } from "../../_components/json-ld";
 import { PageHero } from "../../_components/page-hero";
 import { PageShell } from "../../_components/page-shell";
 import { Icon, REGISTER_URL } from "../../_components/ui";
@@ -9,7 +10,7 @@ import { Calculator } from "./calculator";
 import { PaymentField } from "./payment-field";
 
 export const metadata: Metadata = {
-  title: "Mikataba ya malipo ya awamu",
+  title: "Mikataba ya pikipiki na bajaji kwa awamu",
   description: "Panga mkataba wa pikipiki, bajaji au guta: malipo ya kila siku, wiki au mwezi. Ona idadi ya malipo kabla ya kuhifadhi.",
   alternates: { canonical: "/huduma/mikataba" },
 };
@@ -24,6 +25,7 @@ const RULES = [
 export default function ContractsPage() {
   return (
     <PageShell>
+      <FeatureBreadcrumbs href="/huduma/mikataba" />
       <PageHero
         title="Panga mkataba, ona mwisho wake kabla ya kuusaini"
         lead="Chagua kulipa kila siku, wiki au mwezi. Sogeza vitelezi uone idadi ya malipo ikibadilika, kama inavyofanya kwenye app."

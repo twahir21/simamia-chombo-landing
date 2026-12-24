@@ -4,13 +4,14 @@ import { DemoPhone } from "../../_components/demo/phone";
 import { DEBT_SCRIPT, DEBT_START } from "../../_components/demo/scripts";
 import { Cta } from "../../_components/motion-ui";
 import { NextFeature } from "../../_components/next-feature";
+import { FeatureBreadcrumbs } from "../../_components/json-ld";
 import { PageHero } from "../../_components/page-hero";
 import { PageShell } from "../../_components/page-shell";
 import { Icon } from "../../_components/ui";
 import { DayByDay } from "./day-by-day";
 
 export const metadata: Metadata = {
-  title: "Madeni na waliochelewa",
+  title: "Madeni ya wateja na waliochelewa kulipa",
   description: "Ona nani amechelewa, kwa kiasi gani na vipindi vingapi. Simamia Chombo inahesabu kila siku, bila faini.",
   alternates: { canonical: "/huduma/madeni" },
 };
@@ -24,6 +25,7 @@ const LIMITS = [
 export default function DebtsPage() {
   return (
     <PageShell>
+      <FeatureBreadcrumbs href="/huduma/madeni" />
       <PageHero
         field="rose"
         title="Usisubiri mwezi uishe kujua nani hajalipa"

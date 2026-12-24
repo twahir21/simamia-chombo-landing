@@ -4,6 +4,7 @@ import { DemoPhone } from "../../_components/demo/phone";
 import { CUSTOMER_SCRIPT, CUSTOMER_START } from "../../_components/demo/scripts";
 import { Cta } from "../../_components/motion-ui";
 import { NextFeature } from "../../_components/next-feature";
+import { FeatureBreadcrumbs } from "../../_components/json-ld";
 import { PageHero } from "../../_components/page-hero";
 import { PageShell } from "../../_components/page-shell";
 import { Icon, REGISTER_URL } from "../../_components/ui";
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
 export default function CustomersPage() {
   return (
     <PageShell>
+      <FeatureBreadcrumbs href="/huduma/wateja" />
       <PageHero
         field="sun"
         title="Kila mteja, na anayemdhamini"

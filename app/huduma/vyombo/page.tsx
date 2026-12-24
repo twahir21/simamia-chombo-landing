@@ -4,6 +4,7 @@ import { DemoPhone } from "../../_components/demo/phone";
 import { VEHICLE_SCRIPT, VEHICLE_START } from "../../_components/demo/scripts";
 import { Cta } from "../../_components/motion-ui";
 import { NextFeature } from "../../_components/next-feature";
+import { FeatureBreadcrumbs } from "../../_components/json-ld";
 import { PageHero } from "../../_components/page-hero";
 import { PageShell } from "../../_components/page-shell";
 import { Icon, REGISTER_URL } from "../../_components/ui";
@@ -25,6 +26,7 @@ const STATES = [
 export default function VehiclesPage() {
   return (
     <PageShell>
+      <FeatureBreadcrumbs href="/huduma/vyombo" />
       <PageHero
         title="Jua kila chombo kiko wapi kwenye mkataba"
         lead="Sajili kila pikipiki, bajaji na guta mara moja. Baada ya hapo, app inafuatilia kiko kwa nani na kama kinapatikana."

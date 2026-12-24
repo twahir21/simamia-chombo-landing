@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import { Footer } from "./_components/closing";
 import { Nav } from "./_components/nav";
 import { SmoothScroll } from "./_components/smooth-scroll";
+import { SITE_URL } from "./_components/ui";
 import "./globals.css";
 
 // Simamia brand fonts, shared by all products. Righteous has one weight (400),
@@ -30,11 +31,11 @@ const hand = Caveat({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://chombo.simamia.co.tz"),
+  metadataBase: new URL(SITE_URL),
   openGraph: { type: "website", locale: "sw_TZ", siteName: "Simamia Chombo" },
   twitter: { card: "summary_large_image" },
   title: {
-    default: "Simamia Chombo: Simamia pikipiki, bajaji na guta zako za mkataba",
+    default: "Simamia Chombo: App ya mikataba ya pikipiki, bajaji na guta",
     template: "%s: Simamia Chombo",
   },
   description:

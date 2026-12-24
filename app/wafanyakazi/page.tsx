@@ -7,7 +7,7 @@ import { InviteCode } from "./invite-code";
 import { RoleSwitch } from "./role-switch";
 
 export const metadata: Metadata = {
-  title: "Boss na wafanyakazi",
+  title: "Ruhusa za boss na wafanyakazi",
   description: "Alika wafanyakazi kwa code ya mara moja. Wanarekodi malipo na kutuma ukumbusho, lakini vitendo nyeti vinabaki kwa boss.",
   alternates: { canonical: "/wafanyakazi" },
 };

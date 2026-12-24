@@ -4,13 +4,14 @@ import { DemoPhone } from "../../_components/demo/phone";
 import { SMS_SCRIPT, SMS_START } from "../../_components/demo/scripts";
 import { Cta } from "../../_components/motion-ui";
 import { NextFeature } from "../../_components/next-feature";
+import { FeatureBreadcrumbs } from "../../_components/json-ld";
 import { PageHero } from "../../_components/page-hero";
 import { PageShell } from "../../_components/page-shell";
 import { Icon, REGISTER_URL } from "../../_components/ui";
 import { Compose } from "./compose";
 
 export const metadata: Metadata = {
-  title: "Ukumbusho wa SMS",
+  title: "SMS za kukumbusha wateja kulipa deni",
   description: "Tuma SMS ya ukumbusho yenye jina, kiasi kilichochelewa na namba ya kulipia, moja kwa moja kutoka kwenye simu yako.",
   alternates: { canonical: "/huduma/ukumbusho" },
 };
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
 export default function RemindersPage() {
   return (
     <PageShell>
+      <FeatureBreadcrumbs href="/huduma/ukumbusho" />
       <PageHero
         title="Kumbusha bila kuandika neno"
         lead="Gusa Tuma SMS. App inafungua ujumbe ulio tayari kwenye simu yako, wewe unabonyeza kutuma."

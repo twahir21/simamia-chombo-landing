@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import logo from "../../public/logo.webp";
 
+export const SITE_URL = "https://chombo.simamia.co.tz";
 export const APP_URL = "https://chombo-app.simamia.co.tz";
 export const REGISTER_URL = `${APP_URL}/register`;
 export const LOGIN_URL = `${APP_URL}/login`;

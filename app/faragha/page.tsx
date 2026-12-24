@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Sera ya Faragha | Privacy Policy",
   description:
     "Jinsi Simamia Chombo inavyokusanya, kutumia, kuhifadhi na kufuta taarifa. How Simamia Chombo collects, uses, stores and deletes data.",
+  alternates: { canonical: "/faragha" },
 };
 
 const UPDATED = "Ilisasishwa / Last updated: 24 Desemba 2026";

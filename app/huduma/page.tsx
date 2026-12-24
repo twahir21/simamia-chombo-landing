@@ -5,7 +5,7 @@ import { PageHero } from "../_components/page-hero";
 import { PageShell } from "../_components/page-shell";
 
 export const metadata: Metadata = {
-  title: "Huduma",
+  title: "Huduma za kusimamia pikipiki, bajaji na guta",
   description: "Vyombo, wateja na wadhamini, mikataba, malipo, madeni na ukumbusho wa SMS: huduma zote za Simamia Chombo.",
   alternates: { canonical: "/huduma" },
 };

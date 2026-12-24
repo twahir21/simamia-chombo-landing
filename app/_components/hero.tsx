@@ -11,11 +11,11 @@ const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 export function Hero() {
   return (
-    <section className="relative isolate overflow-clip bg-brand-light pb-20 pt-24 sm:pt-28 lg:min-h-[52rem]">
+    <section className="relative isolate overflow-clip bg-brand-light pb-20 pt-24 sm:pt-28 lg:flex lg:min-h-svh lg:items-center lg:pb-8 lg:pt-24">
       <div className="bg-road absolute inset-0 -z-10" aria-hidden="true" />
 
-      <div className="mx-auto grid grid-cols-1 max-w-6xl gap-14 px-5 lg:grid-cols-[1.3fr_1fr] lg:gap-10">
-        <div className="lg:pt-16">
+      <div className="mx-auto grid w-full grid-cols-1 max-w-6xl gap-14 px-5 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:gap-10">
+        <div>
           <h1 className="hero-rise font-display text-[2.9rem] leading-[1.02] text-balance sm:text-7xl">
             Jua nani <span className="text-brand-dark">amelipa</span>, nani amechelewa.
           </h1>

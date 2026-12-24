@@ -9,7 +9,7 @@ import { Icon, REGISTER_URL } from "../_components/ui";
 import { PlanPicker } from "./plan-picker";
 
 export const metadata: Metadata = {
-  title: "Bei",
+  title: "Bei ya app ya mikataba ya pikipiki na bajaji",
   description: `Jaribu Simamia Chombo bure kwa siku ${TRIAL_DAYS}, kisha ${tsh(MONTH_PRICE)} kwa mwezi. Vifurushi vya siku, wiki, mwezi, miezi 3, miezi 6 na mwaka.`,
   alternates: { canonical: "/bei" },
 };

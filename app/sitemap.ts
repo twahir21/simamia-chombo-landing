@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { FEATURE_LINKS, NAV_LINKS } from "./_components/ui";
+import { FEATURE_LINKS, NAV_LINKS, SITE_URL } from "./_components/ui";
 
 const PATHS = [
   "/",
@@ -14,5 +14,5 @@ const PATHS = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return PATHS.map((path) => ({ url: `https://chombo.simamia.co.tz${path === "/" ? "" : path}` }));
+  return PATHS.map((path) => ({ url: `${SITE_URL}${path === "/" ? "" : path}` }));
 }

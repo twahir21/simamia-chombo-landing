@@ -4,6 +4,7 @@ import { DemoPhone } from "../../_components/demo/phone";
 import { PAY_SCRIPT, PAY_START } from "../../_components/demo/scripts";
 import { Cta } from "../../_components/motion-ui";
 import { NextFeature } from "../../_components/next-feature";
+import { FeatureBreadcrumbs } from "../../_components/json-ld";
 import { PageHero } from "../../_components/page-hero";
 import { PageShell } from "../../_components/page-shell";
 import { Icon, REGISTER_URL } from "../../_components/ui";
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
 export default function PaymentsPage() {
   return (
     <PageShell>
+      <FeatureBreadcrumbs href="/huduma/malipo" />
       <PageHero
         title="Pesa imeingia. Rekodi, na umemaliza."
         lead="Chagua mkataba, weka kiasi na njia ya malipo. Deni, hali ya mteja na risiti vinafuata vyenyewe."

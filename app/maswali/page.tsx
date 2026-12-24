@@ -5,7 +5,7 @@ import { PageHero } from "../_components/page-hero";
 import { PageShell } from "../_components/page-shell";
 
 export const metadata: Metadata = {
-  title: "Maswali",
+  title: "Maswali kuhusu bei, malipo na usalama",
   description: "Majibu kuhusu bei, malipo, wafanyakazi, usalama wa data na matumizi ya Simamia Chombo bila intaneti.",
   alternates: { canonical: "/maswali" },
 };

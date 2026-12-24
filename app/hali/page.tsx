@@ -6,7 +6,7 @@ import { Statuses } from "../_components/statuses";
 import { Simulator } from "./simulator";
 
 export const metadata: Metadata = {
-  title: "Hali tano za wateja",
+  title: "Hali za wateja: nani amelipa, nani amechelewa",
   description: "Analipa kwa wakati, amechelewa, hajalipa kabisa, hatari au amemaliza deni. Ona jinsi Simamia Chombo inavyoamua hali ya kila mteja.",
   alternates: { canonical: "/hali" },
 };

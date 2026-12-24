@@ -2,7 +2,7 @@ import { getT } from "../_i18n/server";
 import Link from "../_i18n/link";
 import { Cta } from "./motion-ui";
 import { MONTH_PRICE, TRIAL_DAYS, tsh } from "./pricing-data";
-import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, FEATURE_LINKS, Icon, LOGIN_URL, NAV_LINKS, REGISTER_URL, WHATSAPP_URL } from "./ui";
+import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, FEATURE_LINKS, Icon, LOGIN_URL, MORE_LINKS, NAV_LINKS, REGISTER_URL, WHATSAPP_URL } from "./ui";
 import { LogoLink } from "./logo-link";
 
 export async function FinalCta() {
@@ -61,7 +61,7 @@ export async function Footer() {
         <nav aria-label={t("Kurasa")}>
           <p className="text-sm font-semibold">{t("Kurasa")}</p>
           <ul className="mt-3 space-y-2 text-[15px] text-muted">
-            {NAV_LINKS.map((l) => (
+            {[...NAV_LINKS, ...MORE_LINKS].map((l) => (
               <li key={l.href}><Link href={l.href} className="hover:text-brand-dark">{t(l.label)}</Link></li>
             ))}
             <li><Link href="/mawasiliano" className="hover:text-brand-dark">{t("Wasiliana nasi")}</Link></li>

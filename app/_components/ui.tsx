@@ -25,11 +25,15 @@ export const FEATURE_LINKS = [
 
 export const NAV_LINKS = [
   { href: "/onyesho", label: "Jaribu demo" },
-  { href: "/hali", label: "Hali za wateja" },
   { href: "/jinsi-ya-kuanza", label: "Jinsi ya kuanza" },
-  { href: "/wafanyakazi", label: "Wafanyakazi" },
   { href: "/bei", label: "Bei" },
   { href: "/maswali", label: "Maswali" },
+] as const;
+
+/** Pages kept out of the menu: linked from the footer and the sitemap. */
+export const MORE_LINKS = [
+  { href: "/hali", label: "Hali za wateja" },
+  { href: "/wafanyakazi", label: "Wafanyakazi" },
 ] as const;
 
 export function Logo({ tone = "dark", size = "md" }: { tone?: "dark" | "light"; size?: "md" | "lg" }) {

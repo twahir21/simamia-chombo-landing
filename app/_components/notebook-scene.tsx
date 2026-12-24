@@ -36,7 +36,7 @@ export function NotebookScene() {
   const ref = useRef<HTMLElement>(null);
   useGsap(ref, build);
   return (
-    <section ref={ref} aria-label={t("Kutoka daftari hadi app")} className="scene bg-paper [--scene:320svh]">
+    <section ref={ref} aria-label={t("Kutoka daftari hadi app")} className="scene bg-paper [--scene:210svh]">
       <div className="scene-stage flex items-center short:pt-16 motion-reduce:pt-24">
         <div className="mx-auto grid grid-cols-1 w-full max-w-6xl gap-6 px-5 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16">
           <div className="grid motion-reduce:gap-8">

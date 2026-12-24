@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { FEATURE_LINKS, NAV_LINKS, SITE_URL } from "./_components/ui";
+import { FEATURE_LINKS, MORE_LINKS, NAV_LINKS, SITE_URL } from "./_components/ui";
 import { localPath, type Lang } from "./_i18n/translate";
 
 const PATHS = [
@@ -7,6 +7,7 @@ const PATHS = [
   "/huduma",
   ...FEATURE_LINKS.map((l) => l.href),
   ...NAV_LINKS.map((l) => l.href),
+  ...MORE_LINKS.map((l) => l.href),
   "/mawasiliano",
   "/masharti",
   "/faragha",

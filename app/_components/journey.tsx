@@ -66,7 +66,7 @@ export function Journey() {
   const ref = useRef<HTMLElement>(null);
   useGsap(ref, build);
   return (
-    <section ref={ref} aria-labelledby="safari" className="scene bg-night text-white [--scene:560svh]">
+    <section ref={ref} aria-labelledby="safari" className="scene bg-night text-white [--scene:340svh]">
       <div className="scene-stage flex flex-col">
         <div className="mx-auto grid grid-cols-1 w-full max-w-6xl gap-5 px-5 pt-20 sm:pt-24 short:pt-[4.5rem] short:gap-3 lg:grid-cols-[1.2fr_1fr] lg:items-end">
           <h2 id="safari" className="font-display text-[1.9rem] leading-[1.08] text-balance sm:text-5xl">

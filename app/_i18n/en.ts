@@ -293,6 +293,16 @@ export const EN = {
 
   // How to start
   "Hatua tano: fungua akaunti, weka namba za malipo, sajili vyombo na wateja, funga mkataba na pokea malipo ya kwanza.": "Five steps: create an account, add payment numbers, register vehicles and customers, make a contract and receive the first payment.",
+  "Mikataba ya zamani": "Old contracts",
+  "Una mikataba ya zamani kwenye daftari?": "Do you have old contracts in a notebook?",
+  "Huhitaji kuandika kila malipo ya nyuma. Malipo moja yanatosha kwa kila mkataba.": "You don't need to enter every past payment. One payment is enough for each contract.",
+  "Weka tarehe ya zamani": "Use the old date",
+  "Unapofunga mkataba, weka jumla yote ya mkataba na tarehe ulipoanza kweli, si ya leo.": "When you create the contract, enter its full total and the date it really started, not today's.",
+  "Jumlisha alicholipa": "Add up what was paid",
+  "Jumlisha kwenye daftari pesa zote ambazo mteja ameshalipa hadi leo.": "From the notebook, add up all the money the customer has paid so far.",
+  "Rekodi malipo moja": "Record one payment",
+  "Fungua mkataba, bonyeza Rekodi malipo, weka jumla hiyo, na uchague tarehe mkataba ulipoanza.": "Open the contract, press Rekodi malipo (Record payment), enter that total, and choose the date the contract started.",
+  "Mfano: mkataba wa TSh 1,940,000 ulianza miezi mitatu iliyopita na Neema ameshalipa TSh 1,200,000. Rekodi TSh 1,200,000 kwa tarehe ya kuanza. Deni litabaki TSh 740,000, na makusanyo ya wiki hii hayabadiliki.": "Example: a contract of TSh 1,940,000 started three months ago and Neema has already paid TSh 1,200,000. Record TSh 1,200,000 on the start date. The debt left is TSh 740,000, and this week's collections do not change.",
   "Kutoka akaunti mpya hadi malipo ya kwanza": "From a new account to the first payment",
   "Hatua tano. Hakuna mafunzo marefu: ukiweza kutumia simu janja, unaweza kutumia Simamia Chombo.": "Five steps. No long training: if you can use a smartphone, you can use Simamia Chombo.",
   "Jaribu demo kwanza": "Try the demo first",

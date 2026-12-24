@@ -104,7 +104,7 @@ export default function DeleteAccountPage() {
 
       <hr className="border-line" />
 
-      <div id="english" className="scroll-mt-6 space-y-10">
+      <div id="english" className="scroll-mt-24 space-y-10">
         <h2 className="font-display text-3xl">Delete your account (English)</h2>
 
         <Section title="How to request deletion">

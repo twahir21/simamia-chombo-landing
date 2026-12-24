@@ -1,0 +1,274 @@
+import type { Metadata } from "next";
+import { ContactCard, DELETION_PATH, LegalPage, Section } from "../_components/legal";
+
+export const metadata: Metadata = {
+  title: "Sera ya Faragha | Privacy Policy",
+  description:
+    "Jinsi Simamia Chombo inavyokusanya, kutumia, kuhifadhi na kufuta taarifa. How Simamia Chombo collects, uses, stores and deletes data.",
+};
+
+const UPDATED = "Ilisasishwa / Last updated: 24 Desemba 2026";
+
+export default function PrivacyPage() {
+  return (
+    <LegalPage
+      title="Sera ya Faragha"
+      updated={UPDATED}
+      intro={
+        <>
+          <p>
+            Sera hii inaeleza jinsi app ya <strong>Simamia Chombo</strong> (Android, wavuti na API yake) inavyokusanya,
+            kutumia, kuhifadhi na kufuta taarifa. Simamia Chombo inatolewa na Simamia, Tanzania. Kwa kutumia app,
+            unakubali sera hii.
+          </p>
+          <p className="mt-3">
+            <a href="#english" className="font-semibold text-brand-dark hover:underline">
+              English version below
+            </a>
+          </p>
+        </>
+      }
+    >
+      <Section title="1. Taarifa tunazokusanya">
+        <p>Tunakusanya tu taarifa ambazo wewe au biashara yako mnaziingiza kwenye app:</p>
+        <ul>
+          <li>
+            <strong>Akaunti yako (boss au mfanyakazi):</strong> jina kamili, barua pepe, namba ya simu, nenosiri (huhifadhiwa
+            kama hash, kamwe si maandishi ya wazi), jina la biashara na nafasi yako (boss au mfanyakazi).
+          </li>
+          <li>
+            <strong>Wateja / madereva:</strong> jina kamili na namba ya simu ya mteja, jina na namba ya simu ya mdhamini,
+            mahali anapopatikana mdhamini (si lazima) na maelezo.
+          </li>
+          <li>
+            <strong>Vyombo:</strong> aina (pikipiki, bajaji, guta), aina/modeli, namba ya usajili na namba ya chasisi.
+          </li>
+          <li>
+            <strong>Mikataba na malipo:</strong> kiasi, ratiba ya malipo, tarehe, njia ya malipo, namba ya muamala,
+            jina la aliyepokea, na nani aliyerekodi.
+          </li>
+          <li>
+            <strong>Njia za kupokea malipo:</strong> mtoa huduma (M-Pesa, Airtel Money, benki n.k.), namba ya akaunti na
+            jina la akaunti ya biashara.
+          </li>
+          <li>
+            <strong>Kumbukumbu za mabadiliko (audit log):</strong> nani alifanya nini na lini ndani ya biashara, kwa ajili ya
+            usalama na uwajibikaji.
+          </li>
+          <li>
+            <strong>Malipo ya kifurushi chako:</strong> ukilipia Simamia Chombo, tunapokea jina la biashara, kifurushi, kiasi,
+            tarehe, namba ya muamala na namba ya simu uliyolipia.
+          </li>
+        </ul>
+        <p>
+          <strong>Hatukusanyi:</strong> mahali ulipo (GPS), anwani zako za simu (contacts), picha, SMS, matangazo wala
+          takwimu za kufuatilia (analytics/ads trackers). Hatuchakati malipo ya fedha ndani ya app; tunarekodi tu
+          malipo yaliyofanyika nje ya app.
+        </p>
+      </Section>
+
+      <Section title="2. Jinsi tunavyotumia taarifa">
+        <ul>
+          <li>Kukuwezesha kuingia na kulinda akaunti yako.</li>
+          <li>Kuonyesha mikataba, malipo, madeni na hali ya kila mteja kwa boss na wafanyakazi wa biashara husika tu.</li>
+          <li>Kukuwezesha kumpigia simu mteja au mdhamini moja kwa moja kutoka kwenye app.</li>
+          <li>Kuhifadhi nakala rudufu (backup) ili taarifa zisipotee.</li>
+          <li>Kuthibitisha malipo ya kifurushi chako na kushughulikia maombi ya kurudishiwa pesa.</li>
+          <li>Kujibu maombi yako ya msaada.</li>
+        </ul>
+        <p>Hatuuzi, hatukodishi wala hatutoi taarifa zako kwa ajili ya matangazo.</p>
+        <p>
+          <strong>AI:</strong> kwa sasa hatutumi taarifa zako kwenye huduma yoyote ya AI. Kabla ya kuanzisha msaidizi wa AI,
+          tutasasisha sera hii na kueleza ni taarifa gani zinatumwa na kwa nani.
+        </p>
+      </Section>
+
+      <Section title="3. Nani anaona taarifa">
+        <p>
+          Kila biashara imetengwa: boss na wafanyakazi wa biashara moja hawaoni taarifa za biashara nyingine. Ndani ya
+          biashara, boss na wafanyakazi aliowaalika wanaona taarifa za biashara hiyo.
+        </p>
+        <p>Tunashirikisha taarifa na watoa huduma wa miundombinu pekee wanaotusaidia kuendesha app:</p>
+        <ul>
+          <li>Neon (hifadhidata ya PostgreSQL).</li>
+          <li>Vercel (seva ya API na tovuti).</li>
+          <li>GitHub (nakala rudufu za kila siku zilizosimbwa kwa AES-256).</li>
+        </ul>
+        <p>Taarifa zinaweza kuhifadhiwa kwenye seva nje ya Tanzania. Pia tunaweza kutoa taarifa pale sheria inapotulazimu.</p>
+      </Section>
+
+      <Section title="4. Wajibu wa boss kuhusu taarifa za wateja na wadhamini">
+        <p>
+          Boss ndiye anayeamua taarifa gani za wateja na wadhamini ziingizwe. Boss anawajibika kuwajulisha wateja na
+          wadhamini kwamba taarifa zao zinahifadhiwa kwenye Simamia Chombo na kupata ridhaa yao inapohitajika kisheria,
+          ikiwemo Sheria ya Ulinzi wa Taarifa Binafsi ya Tanzania, 2022.
+        </p>
+      </Section>
+
+      <Section title="5. Usalama">
+        <ul>
+          <li>Mawasiliano yote kati ya app na seva yanatumia HTTPS (yamesimbwa).</li>
+          <li>Manenosiri yanahifadhiwa kama hash.</li>
+          <li>Tokeni ya kuingia inahifadhiwa kwenye hifadhi salama ya simu (secure storage) na inaisha baada ya siku 30.</li>
+          <li>Nakala rudufu zinasimbwa kabla ya kuhifadhiwa.</li>
+        </ul>
+      </Section>
+
+      <Section title="6. Muda wa kuhifadhi">
+        <p>
+          Tunahifadhi taarifa muda wote akaunti ya biashara ipo. Ukiomba kufuta, tunafuta taarifa ndani ya siku 30.
+          Nakala rudufu hujifuta zenyewe ndani ya siku 30 baada ya hapo.
+        </p>
+      </Section>
+
+      <Section id="kufuta" title="7. Kufuta akaunti na taarifa">
+        <p>
+          Unaweza kuomba kufuta akaunti yako na taarifa zote zinazohusiana nayo wakati wowote. Fuata hatua kwenye ukurasa
+          wa <a href={DELETION_PATH}>Futa akaunti</a>.
+        </p>
+      </Section>
+
+      <Section title="8. Haki zako">
+        <p>
+          Una haki ya kuomba kuona, kusahihisha au kufuta taarifa zako. Kama wewe ni mteja au mdhamini, wasiliana kwanza
+          na boss aliyekusajili; au wasiliana nasi moja kwa moja.
+        </p>
+        <p>Kama hukuridhika na majibu yetu, unaweza kulalamika kwa Tume ya Ulinzi wa Taarifa Binafsi (PDPC).</p>
+      </Section>
+
+      <Section title="9. Watoto">
+        <p>App hii ni ya biashara na haikusudiwi kwa watu chini ya miaka 18.</p>
+      </Section>
+
+      <Section title="10. Mabadiliko ya sera">
+        <p>Tukibadilisha sera hii, tutasasisha tarehe iliyo juu ya ukurasa huu.</p>
+      </Section>
+
+      <Section title="11. Wasiliana nasi">
+        <ContactCard />
+      </Section>
+
+      <hr className="border-line" />
+
+      <div id="english" className="scroll-mt-6 space-y-10">
+        <h2 className="font-display text-3xl">Privacy Policy (English)</h2>
+
+        <Section title="1. Data we collect">
+          <p>We collect only the data that you or your business enter into the app:</p>
+          <ul>
+            <li>
+              <strong>Your account (boss or staff):</strong> full name, email, phone number, password (stored as a hash,
+              never in plain text), business name and your role.
+            </li>
+            <li>
+              <strong>Customers / drivers:</strong> customer full name and phone number, guarantor name and phone number,
+              guarantor location (optional) and notes.
+            </li>
+            <li>
+              <strong>Vehicles:</strong> type, make/model, plate number and chassis number.
+            </li>
+            <li>
+              <strong>Contracts and payments:</strong> amounts, payment schedule, dates, payment method, transaction
+              reference, receiver name and who recorded it.
+            </li>
+            <li>
+              <strong>Payment accounts:</strong> provider, account number and account name of the business.
+            </li>
+            <li>
+              <strong>Audit log:</strong> who did what and when inside the business, for security and accountability.
+            </li>
+            <li>
+              <strong>Your package payments:</strong> when you pay for Simamia Chombo we receive the business name, package,
+              amount, date, transaction number and the phone number you paid from.
+            </li>
+          </ul>
+          <p>
+            <strong>We do not collect:</strong> location (GPS), phone contacts, photos, SMS, advertising IDs or
+            analytics/ad trackers. The app does not process money; it only records payments made outside the app.
+          </p>
+        </Section>
+
+        <Section title="2. How we use data">
+          <ul>
+            <li>To sign you in and protect your account.</li>
+            <li>To show contracts, payments, debts and customer status to the boss and staff of that business only.</li>
+            <li>To let you call a customer or guarantor directly from the app.</li>
+            <li>To keep backups so data is not lost.</li>
+            <li>To confirm your package payments and handle refund requests.</li>
+            <li>To answer your support requests.</li>
+          </ul>
+          <p>We do not sell or rent your data, and we do not use it for advertising.</p>
+          <p>
+            <strong>AI:</strong> we do not currently send your data to any AI service. Before we launch an AI assistant, we will
+            update this policy to say what is sent and to whom.
+          </p>
+        </Section>
+
+        <Section title="3. Who can see data">
+          <p>
+            Each business is isolated: one business cannot see another business&apos;s data. Inside a business, the boss and
+            the staff they invited can see that business&apos;s data.
+          </p>
+          <p>We share data only with infrastructure providers that run the app:</p>
+          <ul>
+            <li>Neon (PostgreSQL database).</li>
+            <li>Vercel (API server and website hosting).</li>
+            <li>GitHub (daily backups encrypted with AES-256).</li>
+          </ul>
+          <p>Data may be stored on servers outside Tanzania. We may also disclose data where the law requires it.</p>
+        </Section>
+
+        <Section title="4. Boss responsibility for customer and guarantor data">
+          <p>
+            The boss decides which customer and guarantor data is entered. The boss is responsible for telling customers
+            and guarantors that their data is stored in Simamia Chombo and for getting their consent where the law requires
+            it, including Tanzania&apos;s Personal Data Protection Act, 2022.
+          </p>
+        </Section>
+
+        <Section title="5. Security">
+          <ul>
+            <li>All traffic between the app and our servers uses HTTPS (encrypted in transit).</li>
+            <li>Passwords are stored as hashes.</li>
+            <li>The sign-in token is kept in the phone&apos;s secure storage and expires after 30 days.</li>
+            <li>Backups are encrypted before storage.</li>
+          </ul>
+        </Section>
+
+        <Section title="6. Retention">
+          <p>
+            We keep data while the business account exists. When you request deletion, we delete the data within 30 days.
+            Backups expire on their own within a further 30 days.
+          </p>
+        </Section>
+
+        <Section title="7. Account and data deletion">
+          <p>
+            You can request deletion of your account and all related data at any time. Follow the steps on the{" "}
+            <a href={DELETION_PATH}>account deletion page</a>.
+          </p>
+        </Section>
+
+        <Section title="8. Your rights">
+          <p>
+            You may request access to, correction of, or deletion of your data. If you are a customer or guarantor, contact
+            the boss who registered you first, or contact us directly.
+          </p>
+          <p>If you are not satisfied with our reply, you may complain to the Personal Data Protection Commission (PDPC).</p>
+        </Section>
+
+        <Section title="9. Children">
+          <p>This is a business app and is not intended for anyone under 18.</p>
+        </Section>
+
+        <Section title="10. Changes">
+          <p>If we change this policy, we will update the date at the top of this page.</p>
+        </Section>
+
+        <Section title="11. Contact">
+          <ContactCard />
+        </Section>
+      </div>
+    </LegalPage>
+  );
+}

@@ -1,7 +1,10 @@
 "use client";
 
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { motion } from "motion/react";
+
+const MotionLink = motion.create(Link);
 
 type CtaProps = {
   href: string;
@@ -20,8 +23,10 @@ const variants = {
 
 /** Call-to-action link with Motion hover/press feedback. */
 export function Cta({ href, children, variant = "primary", className = "" }: CtaProps) {
+  // Pages of this site use the router; the app, WhatsApp and #anchors are plain links.
+  const Tag = href.startsWith("/") ? MotionLink : motion.a;
   return (
-    <motion.a
+    <Tag
       href={href}
       whileHover={{ y: -2 }}
       whileTap={{ scale: 0.97 }}
@@ -29,32 +34,6 @@ export function Cta({ href, children, variant = "primary", className = "" }: Cta
       className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold transition-colors ${variants[variant]} ${className}`}
     >
       {children}
-    </motion.a>
-  );
-}
-
-/**
- * Card that lifts slightly on hover (Motion). The outer wrapper is the GSAP
- * stagger target, so scroll entrance and hover never fight over `transform`.
- */
-export function HoverCard({
-  children,
-  className = "",
-  cardClassName = "",
-}: {
-  children: ReactNode;
-  className?: string;
-  cardClassName?: string;
-}) {
-  return (
-    <div data-stagger-item className={className}>
-      <motion.article
-        whileHover={{ y: -4 }}
-        transition={{ type: "spring", stiffness: 300, damping: 24 }}
-        className={`h-full ${cardClassName}`}
-      >
-        {children}
-      </motion.article>
-    </div>
+    </Tag>
   );
 }

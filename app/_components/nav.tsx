@@ -1,70 +1,92 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
-import { Logo, LOGIN_URL, NAV_LINKS, REGISTER_URL } from "./ui";
+import { FEATURE_LINKS, Icon, Logo, LOGIN_URL, NAV_LINKS, REGISTER_URL } from "./ui";
 import { getLenis } from "./smooth-scroll";
 
+type Open = "huduma" | "menu" | null;
+const EASE = [0.16, 1, 0.3, 1] as const;
+
 export function Nav() {
-  const { scrollY } = useScroll();
+  const pathname = usePathname();
+  const { scrollY, scrollYProgress } = useScroll();
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+  // Remember the page a menu was opened on: following a link closes it by itself.
+  const [menu, setMenu] = useState<{ open: Open; at: string }>({ open: null, at: "" });
+  const open = menu.at === pathname ? menu.open : null;
+  const headerRef = useRef<HTMLElement>(null);
+  const toggle = (which: Exclude<Open, null>) => setMenu({ open: open === which ? null : which, at: pathname });
+  const close = () => setMenu({ open: null, at: "" });
 
   useMotionValueEvent(scrollY, "change", (y) => {
     const next = y > 12;
     if (next !== scrolled) setScrolled(next);
   });
 
-  // Lock page scroll while the mobile menu is open; close it with Escape.
+  // Close with Escape or a press outside. Lock page scroll while the full mobile menu is open.
   useEffect(() => {
     if (!open) return;
-    const lenis = getLenis();
-    lenis?.stop();
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setMenu({ open: null, at: "" });
+      headerRef.current?.querySelector<HTMLElement>(`[aria-controls="${open === "menu" ? "menyu-simu" : "menyu-huduma"}"]`)?.focus();
+    };
+    const onDown = (e: PointerEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) setMenu({ open: null, at: "" });
+    };
     window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onDown);
+    const prev = document.body.style.overflow;
+    if (open === "menu") {
+      getLenis()?.stop();
+      document.body.style.overflow = "hidden";
+    }
     return () => {
-      lenis?.start();
-      document.body.style.overflow = prev;
       window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onDown);
+      if (open === "menu") {
+        getLenis()?.start();
+        document.body.style.overflow = prev;
+      }
     };
   }, [open]);
 
-  // Lenis is stopped while the menu is open, so close first, then scroll.
-  const goTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setOpen(false);
-    requestAnimationFrame(() => {
-      const lenis = getLenis();
-      if (lenis) lenis.scrollTo(href, { offset: -80, force: true });
-      else document.querySelector(href)?.scrollIntoView();
-      history.replaceState(null, "", href);
-    });
-  };
+  const solid = scrolled || open !== null;
+  const inFeatures = pathname.startsWith("/huduma");
+  const link = (active: boolean) => `transition-colors hover:text-brand-dark ${active ? "font-semibold text-brand-dark" : "text-ink/75"}`;
 
   return (
-    <motion.header
-      initial={false}
-      animate={{
-        backgroundColor: scrolled || open ? "rgba(255,255,255,0.86)" : "rgba(255,255,255,0)",
-        borderColor: scrolled || open ? "rgba(21,37,33,0.08)" : "rgba(21,37,33,0)",
-      }}
-      transition={{ duration: 0.25 }}
-      className="fixed inset-x-0 top-0 z-50 border-b backdrop-blur-md"
+    <header
+      ref={headerRef}
+      style={{ viewTransitionName: "site-header" }}
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${solid ? "border-line bg-white" : "border-transparent"}`}
     >
       <nav aria-label="Urambazaji mkuu" className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-        <a href="#juu" aria-label="Simamia Chombo, rudi juu" className="rounded-lg">
+        <Link href="/" aria-label="Simamia Chombo, ukurasa wa mwanzo" className="rounded-lg">
           <Logo />
-        </a>
+        </Link>
 
-        <ul className="hidden items-center gap-7 text-sm text-muted lg:flex">
+        <ul className="hidden items-center gap-5 text-sm lg:flex">
+          <li>
+            <button
+              type="button"
+              onClick={() => toggle("huduma")}
+              aria-expanded={open === "huduma"}
+              aria-controls="menyu-huduma"
+              className={`flex min-h-11 cursor-pointer items-center gap-1 ${link(inFeatures)}`}
+            >
+              Huduma
+              <Icon.Down className={`size-3.5 transition-transform duration-300 ${open === "huduma" ? "rotate-180" : ""}`} />
+            </button>
+          </li>
           {NAV_LINKS.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="transition-colors hover:text-ink">
+              <Link href={l.href} aria-current={pathname === l.href ? "page" : undefined} className={link(pathname === l.href)}>
                 {l.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
@@ -75,65 +97,107 @@ export function Nav() {
           </a>
           <motion.a
             href={REGISTER_URL}
-            whileHover={{ y: -1 }}
             whileTap={{ scale: 0.96 }}
             className="inline-flex h-10 items-center rounded-full bg-brand-dark px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-deeper"
           >
-            Fungua Akaunti
+            Jaribu Bure
           </motion.a>
           <button
             type="button"
-            onClick={() => setOpen((o) => !o)}
-            aria-expanded={open}
+            onClick={() => toggle("menu")}
+            aria-expanded={open === "menu"}
             aria-controls="menyu-simu"
-            aria-label={open ? "Funga menyu" : "Fungua menyu"}
-            className="ml-1 grid size-10 place-items-center rounded-full text-ink hover:bg-canvas-2 lg:hidden"
+            aria-label={open === "menu" ? "Funga menyu" : "Fungua menyu"}
+            className="ml-1 grid size-11 place-items-center rounded-full text-ink hover:bg-canvas-2 lg:hidden"
           >
             <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-              <motion.path animate={{ d: open ? "M6 6L18 18" : "M4 8H20" }} />
-              <motion.path animate={{ d: open ? "M6 18L18 6" : "M4 16H20" }} />
+              <motion.path initial={false} animate={{ d: open === "menu" ? "M6 6L18 18" : "M4 8L20 8" }} />
+              <motion.path initial={false} animate={{ d: open === "menu" ? "M6 18L18 6" : "M4 16L20 16" }} />
             </svg>
           </button>
         </div>
       </nav>
 
+      {/* How far down the page you are */}
+      <motion.div style={{ scaleX: scrollYProgress }} aria-hidden="true" className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-brand" />
+
       <AnimatePresence>
-        {open && (
+        {open === "huduma" && (
+          <motion.div
+            key="huduma"
+            id="menyu-huduma"
+            initial={{ clipPath: "inset(0 0 100% 0)" }}
+            animate={{ clipPath: "inset(0 0 0% 0)" }}
+            exit={{ clipPath: "inset(0 0 100% 0)", transition: { duration: 0.2 } }}
+            transition={{ duration: 0.45, ease: EASE }}
+            className="absolute inset-x-0 top-full hidden border-b border-line bg-white lg:block"
+          >
+            <div className="mx-auto grid max-w-6xl grid-cols-[1fr_2.6fr] gap-12 px-5 py-8">
+              <div>
+                <p className="font-display text-2xl leading-tight">Kutoka kutoa chombo hadi deni kuisha</p>
+                <Link href="/huduma" onClick={close} className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-brand-dark hover:underline">
+                  Ona huduma zote <Icon.Arrow />
+                </Link>
+              </div>
+              <ul className="grid grid-cols-3 gap-x-6 gap-y-1">
+                {FEATURE_LINKS.map((l) => (
+                  <li key={l.href}>
+                    <Link
+                      href={l.href}
+                      onClick={close}
+                      aria-current={pathname === l.href ? "page" : undefined}
+                      className="block rounded-xl px-3 py-3 transition-colors hover:bg-brand-light aria-[current=page]:bg-brand-light"
+                    >
+                      <span className="block font-semibold">{l.label}</span>
+                      <span className="mt-0.5 block text-sm text-muted">{l.hint}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </motion.div>
+        )}
+
+        {open === "menu" && (
           <motion.div
             id="menyu-simu"
             key="menu"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-line bg-white lg:hidden"
+            data-lenis-prevent
+            initial={{ clipPath: "inset(0 0 100% 0)" }}
+            animate={{ clipPath: "inset(0 0 0% 0)" }}
+            exit={{ clipPath: "inset(0 0 100% 0)", transition: { duration: 0.2 } }}
+            transition={{ duration: 0.5, ease: EASE }}
+            className="absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto bg-white px-5 pb-10 pt-4 lg:hidden"
           >
-            <motion.ul
-              initial="hidden"
-              animate="show"
-              variants={{ show: { transition: { staggerChildren: 0.05, delayChildren: 0.05 } } }}
-              className="mx-auto max-w-6xl px-5 py-4"
-            >
-              {NAV_LINKS.map((l) => (
-                <motion.li key={l.href} variants={{ hidden: { opacity: 0, y: -6 }, show: { opacity: 1, y: 0 } }}>
-                  <a
+            <ul>
+              {[{ href: "/huduma", label: "Huduma zote" }, ...NAV_LINKS, { href: "/mawasiliano", label: "Wasiliana nasi" }].map((l, i) => (
+                <motion.li key={l.href} initial={{ x: -18, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 0.45, delay: 0.08 + i * 0.035, ease: EASE }}>
+                  <Link
                     href={l.href}
-                    onClick={(e) => goTo(e, l.href)}
-                    className="flex min-h-12 items-center border-b border-line text-base font-medium text-ink"
+                    onClick={close}
+                    aria-current={pathname === l.href ? "page" : undefined}
+                    className="flex min-h-13 items-center justify-between border-b border-line font-display text-xl aria-[current=page]:text-brand-dark"
                   >
-                    {l.label}
-                  </a>
+                    {l.label} <Icon.Arrow className="size-4 text-muted" />
+                  </Link>
                 </motion.li>
               ))}
-              <motion.li variants={{ hidden: { opacity: 0 }, show: { opacity: 1 } }} className="pt-4">
-                <a href={LOGIN_URL} className="flex min-h-12 items-center justify-center rounded-full border border-line font-semibold text-ink">
-                  Ingia kwenye akaunti
-                </a>
-              </motion.li>
-            </motion.ul>
+            </ul>
+            <ul className="mt-6 grid grid-cols-2 gap-x-4">
+              {FEATURE_LINKS.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} onClick={close} className="flex min-h-11 items-center text-[15px] font-medium text-ink/80 aria-[current=page]:text-brand-dark" aria-current={pathname === l.href ? "page" : undefined}>
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <a href={LOGIN_URL} className="mt-6 flex min-h-12 items-center justify-center rounded-full border border-line font-semibold">
+              Ingia kwenye akaunti
+            </a>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }

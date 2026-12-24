@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -24,6 +25,8 @@ export function getLenis() {
  * Motion (Framer Motion) respects the OS reduced-motion setting via MotionConfig.
  */
 export function SmoothScroll({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -49,6 +52,17 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       lenis = null;
     };
   }, []);
+
+  // After a route change Next.js has set the scroll position (top, or restored on Back).
+  // Drop any glide still running from the old page, then measure the new one.
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      lenis?.resize();
+      lenis?.scrollTo(window.scrollY, { immediate: true, force: true });
+      ScrollTrigger.refresh();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pathname]);
 
   return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
 }

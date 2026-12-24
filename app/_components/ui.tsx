@@ -1,22 +1,40 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import logo from "../../public/logo.webp";
 
 export const APP_URL = "https://chombo-app.simamia.co.tz";
 export const REGISTER_URL = `${APP_URL}/register`;
 export const LOGIN_URL = `${APP_URL}/login`;
 
+export const CONTACT_EMAIL = "huduma@simamia.co.tz";
+export const CONTACT_PHONE = "+255 798 700 900";
+export const CONTACT_PHONE_TEL = "+255798700900";
+export const WHATSAPP_URL = "https://wa.me/255798700900";
+
+/** Feature pages, in the order a contract uses them. */
+export const FEATURE_LINKS = [
+  { href: "/huduma/vyombo", label: "Vyombo", hint: "Pikipiki, bajaji na guta zako zote" },
+  { href: "/huduma/wateja", label: "Wateja na wadhamini", hint: "Jina, simu na mdhamini mahali pamoja" },
+  { href: "/huduma/mikataba", label: "Mikataba", hint: "Malipo ya siku, wiki au mwezi" },
+  { href: "/huduma/malipo", label: "Malipo", hint: "Rekodi, toa risiti, deni linapungua" },
+  { href: "/huduma/madeni", label: "Madeni", hint: "Nani amechelewa, na kwa kiasi gani" },
+  { href: "/huduma/ukumbusho", label: "Ukumbusho wa SMS", hint: "Ujumbe ulioandikwa tayari" },
+] as const;
+
 export const NAV_LINKS = [
-  { href: "#huduma", label: "Huduma" },
-  { href: "#hali", label: "Hali za wateja" },
-  { href: "#jinsi", label: "Jinsi inavyofanya kazi" },
-  { href: "#timu", label: "Boss na wafanyakazi" },
+  { href: "/onyesho", label: "Jaribu demo" },
+  { href: "/hali", label: "Hali za wateja" },
+  { href: "/jinsi-ya-kuanza", label: "Jinsi ya kuanza" },
+  { href: "/wafanyakazi", label: "Wafanyakazi" },
+  { href: "/bei", label: "Bei" },
+  { href: "/maswali", label: "Maswali" },
 ] as const;
 
 export function Logo({ tone = "dark" }: { tone?: "dark" | "light" }) {
   return (
     <span className="flex items-center gap-2.5">
-      <Image src="/logo.webp" alt="" width={36} height={36} className="size-9 rounded-[10px]" priority />
-      <span className={`font-display text-[17px] font-bold tracking-tight max-[419px]:sr-only ${tone === "light" ? "text-white" : "text-ink"}`}>
+      <Image src={logo} alt="" width={36} height={36} className="size-9 rounded-[10px]" priority />
+      <span className={`font-display text-[17px] max-[419px]:sr-only ${tone === "light" ? "text-white" : "text-ink"}`}>
         Simamia <span className={tone === "light" ? "text-brand-mint" : "text-brand"}>Chombo</span>
       </span>
     </span>
@@ -42,32 +60,22 @@ export function StatusBadge({ status, short, className = "" }: { status: Status;
   );
 }
 
-export function Eyebrow({ children, tone = "dark" }: { children: ReactNode; tone?: "dark" | "light" }) {
-  return (
-    <p className={`text-xs font-semibold uppercase tracking-[0.14em] ${tone === "light" ? "text-brand-mint" : "text-brand-dark"}`}>
-      {children}
-    </p>
-  );
-}
-
 export function SectionHeading({
-  eyebrow,
   title,
   lead,
   tone = "dark",
   center,
 }: {
-  eyebrow: string;
   title: ReactNode;
   lead?: ReactNode;
   tone?: "dark" | "light";
   center?: boolean;
 }) {
   return (
-    <div data-reveal className={`max-w-2xl ${center ? "mx-auto text-center" : ""}`}>
-      <Eyebrow tone={tone}>{eyebrow}</Eyebrow>
+    <div className={`max-w-2xl ${center ? "mx-auto text-center" : ""}`}>
       <h2
-        className={`mt-3 font-display text-[2rem] font-bold leading-[1.1] tracking-tight text-balance sm:text-[2.6rem] ${
+        data-split
+        className={`font-display text-[2rem] leading-[1.1] text-balance sm:text-[2.6rem] ${
           tone === "light" ? "text-white" : "text-ink"
         }`}
       >
@@ -175,6 +183,48 @@ export const Icon = {
     <svg {...base} className={className}>
       <path d="M5 10h14v8a1 1 0 01-1 1H6a1 1 0 01-1-1zM7 10a5 5 0 0110 0M8 4.5l1.3 2M16 4.5l-1.3 2" />
       <path d="M9.5 7.6h.01M14.5 7.6h.01" />
+    </svg>
+  ),
+  Back: ({ className = "size-4" }: IconProps) => (
+    <svg {...base} strokeWidth={2.2} className={className}>
+      <path d="M15 5l-7 7 7 7" />
+    </svg>
+  ),
+  Down: ({ className = "size-4" }: IconProps) => (
+    <svg {...base} strokeWidth={2} className={className}>
+      <path d="M6 9l6 6 6-6" />
+    </svg>
+  ),
+  Menu: ({ className = "size-4" }: IconProps) => (
+    <svg {...base} className={className}>
+      <path d="M4 7h16M4 12h16M4 17h16" />
+    </svg>
+  ),
+  Play: ({ className = "size-4" }: IconProps) => (
+    <svg {...base} className={className}>
+      <path d="M8 5.5v13l10.5-6.5z" />
+    </svg>
+  ),
+  Pause: ({ className = "size-4" }: IconProps) => (
+    <svg {...base} strokeWidth={2.4} className={className}>
+      <path d="M9 6v12M15 6v12" />
+    </svg>
+  ),
+  Reset: ({ className = "size-4" }: IconProps) => (
+    <svg {...base} strokeWidth={2} className={className}>
+      <path d="M4.5 12a7.5 7.5 0 107.5-7.5c-2.6 0-4.7 1.200-6.200 3.100M5 4v4h4" />
+    </svg>
+  ),
+  Search: ({ className = "size-4" }: IconProps) => (
+    <svg {...base} strokeWidth={2} className={className}>
+      <circle cx="11" cy="11" r="6.500" />
+      <path d="M16 16l4 4" />
+    </svg>
+  ),
+  Mail: ({ className = "size-4" }: IconProps) => (
+    <svg {...base} className={className}>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="M3.500 7l8.500 6 8.500-6" />
     </svg>
   ),
 };

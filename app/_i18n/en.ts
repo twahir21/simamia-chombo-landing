@@ -298,7 +298,7 @@ export const EN = {
   "Jaribu demo kwanza": "Try the demo first",
   "Hatua": "Steps",
   "Fungua akaunti ya Boss": "Create a Boss account",
-  "Jisajili kwa barua pepe na jina la biashara yako. Siku {days} za kwanza ni bure.": "Sign up with your email and business name. The first {days} days are free.",
+  "Jisajili kwa namba ya simu na jina la biashara yako. Siku {days} za kwanza ni bure.": "Sign up with your phone number and business name. The first {days} days are free.",
   "Weka namba za kupokea malipo": "Add the numbers you receive payments on",
   "Airtel Money, NMB au nyingine. App inaziweka kwenye SMS za ukumbusho ili mteja ajue pa kulipa.": "Airtel Money, NMB or others. The app puts them in reminder SMS so customers know where to pay.",
   "Sajili vyombo na wateja": "Register vehicles and customers",

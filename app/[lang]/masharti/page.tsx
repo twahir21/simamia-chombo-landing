@@ -42,7 +42,7 @@ function Swahili() {
       <Section title="2. Akaunti na usalama">
         <ul>
           <li>Toa taarifa sahihi, na utujulishe zikibadilika.</li>
-          <li>Usimpe mtu mwingine nenosiri lako. Sisi hatutakuomba nenosiri lako kamwe.</li>
+          <li>Usimpe mtu mwingine code ya kuingia wala nenosiri lako. Sisi hatutakuomba kamwe.</li>
           <li>Unawajibika kwa kinachofanyika kwenye akaunti yako. Ukishuku mtu ameingia bila ruhusa, tujulishe mara moja.</li>
         </ul>
       </Section>
@@ -182,7 +182,7 @@ function English() {
             business of the boss who invited them.
           </li>
           <li>
-            <strong>Account:</strong> give correct details and keep your password secret. We never ask for it. You are
+            <strong>Account:</strong> give correct details and keep your sign-in codes and password secret. We never ask for them. You are
             responsible for activity on your account and for the staff you invite.
           </li>
           <li>

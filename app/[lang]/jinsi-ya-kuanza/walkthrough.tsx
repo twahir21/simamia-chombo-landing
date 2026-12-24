@@ -23,7 +23,7 @@ const Fake = ({ children }: { children: ReactNode }) => <p className="rounded-xl
 const STEPS: { title: Msg; body: Msg; screen: ReactNode }[] = [
   {
     title: "Fungua akaunti ya Boss",
-    body: "Jisajili kwa barua pepe na jina la biashara yako. Siku {days} za kwanza ni bure.",
+    body: "Jisajili kwa namba ya simu na jina la biashara yako. Siku {days} za kwanza ni bure.",
     screen: (
       <>
         <p className="text-[19px] font-bold">Mimi ni Boss</p>

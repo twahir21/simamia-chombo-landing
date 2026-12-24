@@ -18,8 +18,8 @@ const SWAHILI_REQUEST = requestLinks("Ombi la kufuta akaunti - Simamia Chombo", 
   "Naomba kufuta akaunti yangu ya Simamia Chombo.",
   "",
   "Jina kamili:",
-  "Barua pepe ya akaunti:",
   "Namba ya simu ya akaunti:",
+  "Barua pepe ya akaunti (kama ipo):",
   "Jina la biashara:",
   "Nafasi (boss / mfanyakazi):",
   "Futa: akaunti yote / taarifa fulani tu (eleza):",
@@ -28,8 +28,8 @@ const ENGLISH_REQUEST = requestLinks("Account deletion request - Simamia Chombo"
   "Please delete my Simamia Chombo account.",
   "",
   "Full name:",
-  "Account email:",
   "Account phone number:",
+  "Account email (if any):",
   "Business name:",
   "Role (boss / staff):",
   "Delete: whole account / only some data (explain):",
@@ -43,7 +43,7 @@ function Swahili() {
   return (
     <LegalPage
       title="Futa akaunti ya Simamia Chombo"
-      updated="Ilisasishwa: 23 Novemba 2026"
+      updated="Ilisasishwa: 24 Desemba 2026"
       intro={
         <>
           <p>
@@ -61,7 +61,7 @@ function Swahili() {
           <li>
             Tuma ombi kwa barua pepe au WhatsApp kutoka kwenye barua pepe au namba ya simu uliyosajili nayo akaunti.
           </li>
-          <li>Andika jina lako, barua pepe ya akaunti, namba ya simu, jina la biashara na nafasi yako.</li>
+          <li>Andika jina lako, namba ya simu ya akaunti, barua pepe kama ipo, jina la biashara na nafasi yako.</li>
           <li>Tutathibitisha kuwa wewe ndiye mwenye akaunti, kisha tutakujibu ndani ya siku 7.</li>
           <li>Tutafuta taarifa ndani ya siku 30 baada ya kuthibitisha.</li>
         </ol>
@@ -124,7 +124,7 @@ function English() {
   return (
     <LegalPage
       title="Delete your Simamia Chombo account"
-      updated="Last updated: 23 November 2026"
+      updated="Last updated: 24 December 2026"
       intro={
         <>
           <p>
@@ -137,7 +137,7 @@ function English() {
       <Section title="How to request deletion">
         <ol className="ml-5 list-decimal space-y-1.5">
           <li>Send a request by email or WhatsApp from the email or phone number registered on the account.</li>
-          <li>Include your full name, account email, phone number, business name and role (boss or staff).</li>
+          <li>Include your full name, account phone number, email if you have one, business name and role (boss or staff).</li>
           <li>We verify that you own the account and reply within 7 days.</li>
           <li>We delete the data within 30 days of verification.</li>
         </ol>

@@ -31,8 +31,17 @@ function Swahili() {
         <p>Tunakusanya tu taarifa ambazo wewe au biashara yako mnaziingiza kwenye app:</p>
         <ul>
           <li>
-            <strong>Akaunti yako (boss au mfanyakazi):</strong> jina kamili, barua pepe, namba ya simu, nenosiri (huhifadhiwa
-            kama hash, kamwe si maandishi ya wazi), jina la biashara na nafasi yako (boss au mfanyakazi).
+            <strong>Akaunti yako (boss au mfanyakazi):</strong> jina kamili, namba ya simu, barua pepe (si lazima), nenosiri kama
+            unalitumia (huhifadhiwa kama hash, kamwe si maandishi ya wazi), jina la biashara na nafasi yako (boss au mfanyakazi).
+          </li>
+          <li>
+            <strong>Kuingia kwa code:</strong> namba ya simu au barua pepe tunayotuma code, na namba ya kifaa
+            inayotengenezwa na app yenyewe bila mpangilio. Namba hiyo ya kifaa inahakikisha code inafanya kazi kwenye simu
+            iliyoiomba tu. Si IMEI wala namba ya matangazo.
+          </li>
+          <li>
+            <strong>Mfanyakazi unayemwalika:</strong> ukiweka namba yake, tunaitumia kumtumia code kwa SMS tu. Hatuihifadhi
+            kwenye akaunti yako.
           </li>
           <li>
             <strong>Wateja / madereva:</strong> jina kamili na namba ya simu ya mteja, jina na namba ya simu ya mdhamini,
@@ -59,7 +68,7 @@ function Swahili() {
           </li>
         </ul>
         <p>
-          <strong>Hatukusanyi:</strong> mahali ulipo (GPS), anwani zako za simu (contacts), picha, SMS, matangazo wala
+          <strong>Hatukusanyi:</strong> mahali ulipo (GPS), anwani zako za simu (contacts), picha, SMS zilizo kwenye simu yako, matangazo wala
           takwimu za kufuatilia (analytics/ads trackers). Hatuchakati malipo ya fedha ndani ya app; tunarekodi tu
           malipo yaliyofanyika nje ya app.
         </p>
@@ -67,7 +76,7 @@ function Swahili() {
 
       <Section title="2. Jinsi tunavyotumia taarifa">
         <ul>
-          <li>Kukuwezesha kuingia na kulinda akaunti yako.</li>
+          <li>Kukutumia code za kuingia, kukuwezesha kuingia na kulinda akaunti yako.</li>
           <li>Kuonyesha mikataba, malipo, madeni na hali ya kila mteja kwa boss na wafanyakazi wa biashara husika tu.</li>
           <li>Kukuwezesha kumpigia simu mteja au mdhamini moja kwa moja kutoka kwenye app.</li>
           <li>Kuhifadhi nakala rudufu (backup) ili taarifa zisipotee.</li>
@@ -91,6 +100,9 @@ function Swahili() {
           <li>Neon (hifadhidata ya PostgreSQL).</li>
           <li>Vercel (seva ya API na tovuti).</li>
           <li>GitHub (nakala rudufu za kila siku zilizosimbwa kwa AES-256).</li>
+          <li>Briq (kutuma SMS: inapokea namba ya simu na ujumbe).</li>
+          <li>Resend (kutuma barua pepe: inapokea barua pepe na ujumbe).</li>
+          <li>Upstash (hifadhi ya muda ya code zilizofichwa na idadi ya majaribio ya kuingia).</li>
         </ul>
         <p>Taarifa zinaweza kuhifadhiwa kwenye seva nje ya Tanzania. Pia tunaweza kutoa taarifa pale sheria inapotulazimu.</p>
       </Section>
@@ -106,8 +118,8 @@ function Swahili() {
       <Section title="5. Usalama">
         <ul>
           <li>Mawasiliano yote kati ya app na seva yanatumia HTTPS (yamesimbwa).</li>
-          <li>Manenosiri yanahifadhiwa kama hash.</li>
-          <li>Tokeni ya kuingia inahifadhiwa kwenye hifadhi salama ya simu (secure storage) na inaisha baada ya siku 30.</li>
+          <li>Manenosiri na code za kuingia zinahifadhiwa kama hash. Code inaisha baada ya dakika 5.</li>
+          <li>Tokeni ya kuingia inahifadhiwa kwenye hifadhi salama ya simu (secure storage) na inaisha usipotumia app kwa siku 90.</li>
           <li>Nakala rudufu zinasimbwa kabla ya kuhifadhiwa.</li>
         </ul>
       </Section>
@@ -167,8 +179,17 @@ function English() {
         <p>We collect only the data that you or your business enter into the app:</p>
         <ul>
           <li>
-            <strong>Your account (boss or staff):</strong> full name, email, phone number, password (stored as a hash,
-            never in plain text), business name and your role.
+            <strong>Your account (boss or staff):</strong> full name, phone number, email (optional), password if you use
+            one (stored as a hash, never in plain text), business name and your role.
+          </li>
+          <li>
+            <strong>Signing in with a code:</strong> the phone number or email we send the code to, and a random device ID made by
+            the app itself. The device ID makes a code work only on the phone that asked for it. It is not an IMEI or an
+            advertising ID.
+          </li>
+          <li>
+            <strong>Staff you invite:</strong> if you enter their number, we use it only to send them the code by SMS. We do not
+            store it in your account.
           </li>
           <li>
             <strong>Customers / drivers:</strong> customer full name and phone number, guarantor name and phone number,
@@ -193,14 +214,14 @@ function English() {
           </li>
         </ul>
         <p>
-          <strong>We do not collect:</strong> location (GPS), phone contacts, photos, SMS, advertising IDs or
+          <strong>We do not collect:</strong> location (GPS), phone contacts, photos, the SMS messages on your phone, advertising IDs or
           analytics/ad trackers. The app does not process money; it only records payments made outside the app.
         </p>
       </Section>
 
       <Section title="2. How we use data">
         <ul>
-          <li>To sign you in and protect your account.</li>
+          <li>To send you sign-in codes, sign you in and protect your account.</li>
           <li>To show contracts, payments, debts and customer status to the boss and staff of that business only.</li>
           <li>To let you call a customer or guarantor directly from the app.</li>
           <li>To keep backups so data is not lost.</li>
@@ -224,6 +245,9 @@ function English() {
           <li>Neon (PostgreSQL database).</li>
           <li>Vercel (API server and website hosting).</li>
           <li>GitHub (daily backups encrypted with AES-256).</li>
+          <li>Briq (sends SMS: receives the phone number and the message).</li>
+          <li>Resend (sends email: receives the email address and the message).</li>
+          <li>Upstash (short-term storage of hashed codes and counts of sign-in attempts).</li>
         </ul>
         <p>Data may be stored on servers outside Tanzania. We may also disclose data where the law requires it.</p>
       </Section>
@@ -239,8 +263,8 @@ function English() {
       <Section title="5. Security">
         <ul>
           <li>All traffic between the app and our servers uses HTTPS (encrypted in transit).</li>
-          <li>Passwords are stored as hashes.</li>
-          <li>The sign-in token is kept in the phone&apos;s secure storage and expires after 30 days.</li>
+          <li>Passwords and sign-in codes are stored as hashes. A code expires after 5 minutes.</li>
+          <li>The sign-in token is kept in the phone&apos;s secure storage and expires if you do not use the app for 90 days.</li>
           <li>Backups are encrypted before storage.</li>
         </ul>
       </Section>

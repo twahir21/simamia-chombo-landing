@@ -1,3 +1,5 @@
+import type { Msg } from "../../_i18n/translate";
+
 /**
  * State for the app demo on the website. Everything here is made-up data, but the
  * sums are the real ones: `financials` follows calculateContractFinancials in
@@ -11,7 +13,7 @@ export type VehicleKind = "Pikipiki" | "Bajaji" | "Guta";
 export type Method = "Airtel Money" | "NMB" | "Fedha taslimu";
 
 export const METHODS: Method[] = ["Airtel Money", "NMB", "Fedha taslimu"];
-export const FREQ_LABEL: Record<Freq, string> = { daily: "Kila siku", weekly: "Kila wiki", monthly: "Kila mwezi" };
+export const FREQ_LABEL: Record<Freq, Msg> = { daily: "Kila siku", weekly: "Kila wiki", monthly: "Kila mwezi" };
 /** Missed periods before a customer becomes "Hatari". */
 export const RISK_LIMIT: Record<Freq, number> = { daily: 7, weekly: 3, monthly: 2 };
 

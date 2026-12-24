@@ -1,10 +1,11 @@
+import type { Msg } from "../_i18n/translate";
 import type { DemoStart } from "./demo/state";
 import { FEATURE_LINKS } from "./ui";
 
 type Href = (typeof FEATURE_LINKS)[number]["href"];
 
 /** What each feature page is about, for the index on the home page and /huduma. */
-export const FEATURES: { href: Href; title: string; body: string; start: DemoStart }[] = [
+export const FEATURES: { href: Href; title: Msg; body: Msg; start: DemoStart }[] = [
   {
     href: "/huduma/vyombo",
     title: "Vyombo",

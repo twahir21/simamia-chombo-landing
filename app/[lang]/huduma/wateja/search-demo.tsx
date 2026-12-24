@@ -2,14 +2,16 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { financials, initialState } from "../../_components/demo/state";
-import { Icon, StatusBadge } from "../../_components/ui";
+import { useT } from "../../../_i18n/client";
+import { financials, initialState } from "../../../_components/demo/state";
+import { Icon, STATUS, StatusBadge } from "../../../_components/ui";
 
 const PEOPLE = initialState().contracts;
 const TRY = ["Neema", "Elia", "0756"];
 
 /** Same search as the app: customer name, guarantor name or phone digits. */
 export function SearchDemo() {
+  const t = useT();
   const [query, setQuery] = useState("");
   const text = query.trim().toLowerCase();
   const digits = query.replace(/\D/g, "");
@@ -18,7 +20,7 @@ export function SearchDemo() {
   );
   return (
     <div>
-      <label htmlFor="tafuta" className="font-semibold">Tafuta mteja kwenye demo hii</label>
+      <label htmlFor="tafuta" className="font-semibold">{t("Tafuta mteja kwenye demo hii")}</label>
       <div className="relative mt-2">
         <Icon.Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted" />
         <input
@@ -26,19 +28,19 @@ export function SearchDemo() {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Jina, mdhamini au simu"
+          placeholder={t("Jina, mdhamini au simu")}
           className="h-14 w-full rounded-2xl border border-line bg-white pl-12 pr-4 text-lg placeholder:text-muted"
         />
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
-        {TRY.map((t) => (
-          <button key={t} type="button" onClick={() => setQuery(t)} className="min-h-11 rounded-full border border-line bg-white px-4 text-sm font-medium transition-colors hover:border-brand-dark hover:text-brand-dark">
-            {t}
+        {TRY.map((x) => (
+          <button key={x} type="button" onClick={() => setQuery(x)} className="min-h-11 rounded-full border border-line bg-white px-4 text-sm font-medium transition-colors hover:border-brand-dark hover:text-brand-dark">
+            {x}
           </button>
         ))}
       </div>
       <p role="status" className="mt-5 text-sm text-muted">
-        {found.length === 0 ? "Hakuna kilichopatikana. Jaribu jina lingine." : `Wateja ${found.length} kati ya ${PEOPLE.length}`}
+        {found.length === 0 ? t("Hakuna kilichopatikana. Jaribu jina lingine.") : t("Wateja {n} kati ya {total}", { n: found.length, total: PEOPLE.length })}
       </p>
       <ul className="mt-2 min-h-[27rem]">
         <AnimatePresence initial={false} mode="popLayout">
@@ -54,9 +56,9 @@ export function SearchDemo() {
             >
               <span className="min-w-0">
                 <span className="block truncate font-semibold">{p.name}</span>
-                <span className="block truncate text-sm tabular-nums text-muted">{p.phone} · Mdhamini: {p.guarantor}</span>
+                <span className="block truncate text-sm tabular-nums text-muted">{p.phone} · {t("Mdhamini")}: {p.guarantor}</span>
               </span>
-              <StatusBadge status={financials(p).status} />
+              <StatusBadge status={financials(p).status} short={t(STATUS[financials(p).status].label)} />
             </motion.li>
           ))}
         </AnimatePresence>

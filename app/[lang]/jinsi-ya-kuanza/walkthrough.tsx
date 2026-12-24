@@ -2,11 +2,13 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
-import { PhoneFrame } from "../_components/demo/phone";
-import { AppHeader } from "../_components/demo/screens";
-import { TRIAL_DAYS } from "../_components/pricing-data";
-import { Icon, StatusBadge } from "../_components/ui";
-import { VehicleArt } from "../_components/vehicle-art";
+import { useT } from "../../_i18n/client";
+import type { Msg } from "../../_i18n/translate";
+import { PhoneFrame } from "../../_components/demo/phone";
+import { AppHeader } from "../../_components/demo/screens";
+import { TRIAL_DAYS } from "../../_components/pricing-data";
+import { Icon, StatusBadge } from "../../_components/ui";
+import { VehicleArt } from "../../_components/vehicle-art";
 
 function Field({ label, value }: { label: string; value: string }) {
   return (
@@ -18,10 +20,10 @@ function Field({ label, value }: { label: string; value: string }) {
 }
 const Fake = ({ children }: { children: ReactNode }) => <p className="rounded-xl bg-brand-dark py-3 text-center text-[13px] font-semibold text-white">{children}</p>;
 
-const STEPS: { title: string; body: string; screen: ReactNode }[] = [
+const STEPS: { title: Msg; body: Msg; screen: ReactNode }[] = [
   {
     title: "Fungua akaunti ya Boss",
-    body: `Jisajili kwa barua pepe na jina la biashara yako. Siku ${TRIAL_DAYS} za kwanza ni bure.`,
+    body: "Jisajili kwa barua pepe na jina la biashara yako. Siku {days} za kwanza ni bure.",
     screen: (
       <>
         <p className="text-[19px] font-bold">Mimi ni Boss</p>
@@ -90,6 +92,7 @@ const STEPS: { title: string; body: string; screen: ReactNode }[] = [
 
 /** Steps scroll past while one phone stays and changes screen. */
 export function Walkthrough() {
+  const t = useT();
   const [active, setActive] = useState(0);
   const listRef = useRef<HTMLOListElement>(null);
   const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 55%", "end 55%"] });
@@ -117,9 +120,9 @@ export function Walkthrough() {
           {STEPS.map((s, i) => (
             <li key={s.title} data-index={i} className="relative flex flex-col justify-center py-14 pl-20 lg:min-h-[78svh] lg:py-0 lg:pl-24">
               <span className={`absolute left-0 top-14 grid size-12 place-items-center rounded-full border-4 border-white text-lg font-bold transition-colors duration-300 lg:top-1/2 lg:-translate-y-1/2 ${i <= active ? "bg-brand-dark text-white" : "bg-line text-ink"}`}>{i + 1}</span>
-              <h2 className={`font-display text-[1.8rem] leading-[1.1] transition-colors duration-300 sm:text-5xl ${i === active ? "text-ink" : "lg:text-muted"}`}>{s.title}</h2>
-              <p className="mt-4 max-w-md text-[17px] leading-relaxed text-muted">{s.body}</p>
-              <div inert aria-hidden="true" className="mt-7 space-y-2.5 rounded-3xl bg-canvas-2 p-4 lg:hidden">{s.screen}</div>
+              <h2 className={`font-display text-[1.8rem] leading-[1.1] transition-colors duration-300 sm:text-5xl ${i === active ? "text-ink" : "lg:text-muted"}`}>{t(s.title)}</h2>
+              <p className="mt-4 max-w-md text-[17px] leading-relaxed text-muted">{t(s.body, { days: TRIAL_DAYS })}</p>
+              <div inert aria-hidden="true" lang="sw" className="mt-7 space-y-2.5 rounded-3xl bg-canvas-2 p-4 lg:hidden">{s.screen}</div>
             </li>
           ))}
         </ol>

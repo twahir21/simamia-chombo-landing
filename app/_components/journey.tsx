@@ -1,8 +1,10 @@
 "use client";
 
 import { useRef } from "react";
+import { useT } from "../_i18n/client";
+import type { Msg } from "../_i18n/translate";
 import { gsap, sceneTimeline, useGsap } from "./scene";
-import { StatusBadge, type Status } from "./ui";
+import { STATUS, StatusBadge, type Status } from "./ui";
 import { VehicleArt } from "./vehicle-art";
 
 /*
@@ -10,7 +12,7 @@ import { VehicleArt } from "./vehicle-art";
  * The bajaji fills with colour as it is paid off, because that is when it changes owner.
  */
 const TOTAL = 2_400_000;
-const STOPS: { day: string; title: string; body: string; paid: number; status: Status; short?: string }[] = [
+const STOPS: { day: Msg; title: Msg; body: Msg; paid: number; status: Status; short?: Msg }[] = [
   { day: "Siku 0", title: "Mkataba unafungwa", body: "Jumla TSh 2,400,000. Malipo ya TSh 10,000 kila siku, mara 240.", paid: 0, status: "ok", short: "Umeanza" },
   { day: "Siku 60", title: "Kila siku inahesabiwa", body: "Unarekodi malipo. Mfumo unapunguza deni na kuangalia tarehe.", paid: 600_000, status: "ok" },
   { day: "Siku 95", title: "Mteja anakosa siku tatu", body: "Hali inabadilika yenyewe. Kilichochelewa ni TSh 30,000, bila faini.", paid: 920_000, status: "late" },
@@ -60,6 +62,7 @@ function build({ q, root }: Parameters<Parameters<typeof useGsap>[1]>[0]) {
 }
 
 export function Journey() {
+  const t = useT();
   const ref = useRef<HTMLElement>(null);
   useGsap(ref, build);
   return (
@@ -67,18 +70,18 @@ export function Journey() {
       <div className="scene-stage flex flex-col">
         <div className="mx-auto grid grid-cols-1 w-full max-w-6xl gap-5 px-5 pt-20 sm:pt-24 short:pt-[4.5rem] short:gap-3 lg:grid-cols-[1.2fr_1fr] lg:items-end">
           <h2 id="safari" className="font-display text-[1.9rem] leading-[1.08] text-balance sm:text-5xl">
-            Safari ya mkataba mmoja, kutoka siku ya kwanza
+            {t("Safari ya mkataba mmoja, kutoka siku ya kwanza")}
           </h2>
           <div className="motion-reduce:hidden" aria-hidden="true">
             <div className="flex items-end justify-between gap-3">
               <p className="tabular-nums">
-                <span className="text-sm text-white/65">Imelipwa TSh</span>{" "}
+                <span className="text-sm text-white/65">{t("Imelipwa TSh")}</span>{" "}
                 <span data-paid className="block text-3xl font-bold sm:text-4xl">2,400,000</span>
               </p>
               <span className="relative grid justify-items-end">
                 {STOPS.map((s) => (
                   <span key={s.day} data-badge className="[grid-area:1/1]">
-                    <StatusBadge status={s.status} short={s.short} className="!px-3 !py-1 !text-[13px]" />
+                    <StatusBadge status={s.status} short={t(s.short ?? STATUS[s.status].label)} className="!px-3 !py-1 !text-[13px]" />
                   </span>
                 ))}
               </span>
@@ -98,9 +101,9 @@ export function Journey() {
           <ol data-world className="absolute bottom-52 left-5 flex motion-reduce:static motion-reduce:mx-auto motion-reduce:grid motion-reduce:max-w-6xl motion-reduce:gap-8 motion-reduce:px-5 sm:bottom-60 sm:left-[max(1.25rem,calc(50vw-36rem+1.25rem))] motion-reduce:lg:grid-cols-3 lg:bottom-72 short:bottom-32 short:sm:bottom-44 short:lg:bottom-52">
             {STOPS.map((s) => (
               <li key={s.day} data-stop className="w-[86vw] shrink-0 pr-8 motion-reduce:w-auto! sm:w-[30rem] lg:w-[38rem]">
-                <p className="inline-block rounded-md bg-white px-2.5 py-1 text-sm font-bold tabular-nums text-night">{s.day}</p>
-                <h3 className="mt-3 short:mt-2 font-display text-2xl sm:text-[2rem]">{s.title}</h3>
-                <p className="mt-2 max-w-sm leading-relaxed text-white/75">{s.body}</p>
+                <p className="inline-block rounded-md bg-white px-2.5 py-1 text-sm font-bold tabular-nums text-night">{t(s.day)}</p>
+                <h3 className="mt-3 short:mt-2 font-display text-2xl sm:text-[2rem]">{t(s.title)}</h3>
+                <p className="mt-2 max-w-sm leading-relaxed text-white/75">{t(s.body)}</p>
               </li>
             ))}
           </ol>

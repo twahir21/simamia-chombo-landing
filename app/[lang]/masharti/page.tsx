@@ -1,33 +1,32 @@
-import type { Metadata } from "next";
-import { ContactCard, DELETION_PATH, LegalPage, PRICING_PATH, PRIVACY_PATH, REFUND_PATH, Section } from "../_components/legal";
-import { MONTH_PRICE, REFUND_DAYS, TRIAL_DAYS, tsh } from "../_components/pricing-data";
+import Link from "../../_i18n/link";
+import { LangLink } from "../../_components/lang-switch";
+import { getLang, pageMeta } from "../../_i18n/server";
+import { ContactCard, DELETION_PATH, LegalPage, PRICING_PATH, PRIVACY_PATH, REFUND_PATH, Section } from "../../_components/legal";
+import { MONTH_PRICE, REFUND_DAYS, TRIAL_DAYS, tsh } from "../../_components/pricing-data";
 
-export const metadata: Metadata = {
-  title: "Masharti ya Huduma | Terms of Service",
-  description:
-    "Masharti ya kutumia Simamia Chombo: akaunti, wafanyakazi, majaribio na malipo, mikataba na wateja, data zako na kusitisha akaunti.",
-  alternates: { canonical: "/masharti" },
-};
+export const generateMetadata = () => pageMeta("/masharti", "Masharti ya Huduma", "Masharti ya kutumia Simamia Chombo: akaunti, wafanyakazi, majaribio na malipo, mikataba na wateja, data zako na kusitisha akaunti.");
 
 /** Liability cap: what the business paid Simamia in this many months before the claim. */
 const LIABILITY_MONTHS = 3;
 
-export default function TermsPage() {
+export default async function TermsPage() {
+  return (await getLang()) === "en" ? <English /> : <Swahili />;
+}
+
+function Swahili() {
   return (
     <LegalPage
       title="Masharti ya Huduma"
-      updated="Ilisasishwa / Last updated: 24 Desemba 2026"
+      updated="Ilisasishwa: 24 Desemba 2026"
       intro={
         <>
           <p>
             Masharti haya yanahusu app ya <strong>Simamia Chombo</strong> na tovuti yake. Kwa kufungua akaunti au kutumia
-            Simamia Chombo, unakubali masharti haya, <a href={PRIVACY_PATH} className="font-semibold text-brand-dark hover:underline">Sera ya Faragha</a> na{" "}
-            <a href={REFUND_PATH} className="font-semibold text-brand-dark hover:underline">Sera ya Kurudishiwa Pesa</a>.
+            Simamia Chombo, unakubali masharti haya, <Link href={PRIVACY_PATH} className="font-semibold text-brand-dark hover:underline">Sera ya Faragha</Link> na{" "}
+            <Link href={REFUND_PATH} className="font-semibold text-brand-dark hover:underline">Sera ya Kurudishiwa Pesa</Link>.
           </p>
-          <p className="mt-3">
-            <a href="#english" className="font-semibold text-brand-dark hover:underline">
-              English summary below
-            </a>
+          <p id="english" className="mt-3 scroll-mt-24">
+            <LangLink lang="en">Read the English summary</LangLink>
           </p>
         </>
       }
@@ -63,14 +62,14 @@ export default function TermsPage() {
           <li>Kila biashara mpya inapata siku {TRIAL_DAYS} za majaribio bure.</li>
           <li>
             Baada ya hapo unalipia kifurushi kabla ya kutumia. Mwezi 1 ni {tsh(MONTH_PRICE)}. Bei zote ziko kwenye{" "}
-            <a href={PRICING_PATH}>ukurasa wa bei</a>.
+            <Link href={PRICING_PATH}>ukurasa wa bei</Link>.
           </li>
           <li>Kifurushi hakijiongezi chenyewe. Kinaanza timu yetu ikithibitisha malipo yako.</li>
           <li>Tukibadilisha bei, bei mpya inahusu malipo yajayo tu.</li>
           <li>Muda ukiisha bila kulipia, matumizi yanaweza kusimamishwa mpaka ulipie. Hatufuti taarifa zako kwa sababu hiyo.</li>
           <li>
             Malipo ya kwanza yanarudishwa ukiomba ndani ya siku {REFUND_DAYS}, na makosa yetu yanarudishwa daima. Soma{" "}
-            <a href={REFUND_PATH}>Sera ya Kurudishiwa Pesa</a>.
+            <Link href={REFUND_PATH}>Sera ya Kurudishiwa Pesa</Link>.
           </li>
           <li>Token za AI bado haziuzwi. Zitakapoanza, tutasasisha masharti haya kwanza.</li>
         </ul>
@@ -95,7 +94,7 @@ export default function TermsPage() {
         <ul>
           <li>
             Taarifa za biashara ni zako. Tunazihifadhi na kuzichakata ili kukupa huduma tu, kama ilivyoelezwa kwenye{" "}
-            <a href={PRIVACY_PATH}>Sera ya Faragha</a>.
+            <Link href={PRIVACY_PATH}>Sera ya Faragha</Link>.
           </li>
           <li>Hakikisha una haki ya kuingiza taarifa za wateja na wadhamini, na uwajulishe kwamba zimehifadhiwa.</li>
           <li>Ukumbusho wa SMS unatumwa kutoka kwenye simu yako. Tumia lugha ya heshima, na usitumie kutisha au kusumbua.</li>
@@ -133,7 +132,7 @@ export default function TermsPage() {
       <Section title="10. Kusitisha au kufuta akaunti">
         <p>
           Unaweza kuacha wakati wowote. Kufuta akaunti na taarifa zake, fuata ukurasa wa{" "}
-          <a href={DELETION_PATH}>Futa akaunti</a>.
+          <Link href={DELETION_PATH}>Futa akaunti</Link>.
         </p>
       </Section>
 
@@ -154,11 +153,29 @@ export default function TermsPage() {
       <Section title="13. Wasiliana nasi">
         <ContactCard />
       </Section>
+    </LegalPage>
+  );
+}
 
-      <hr className="border-line" />
-
-      <Section id="english" title="Terms of Service (English summary)">
-        <p>The Swahili text above is the main version.</p>
+function English() {
+  return (
+    <LegalPage
+      title="Terms of Service"
+      updated="Last updated: 24 December 2026"
+      intro={
+        <>
+          <p>
+            These terms cover the <strong>Simamia Chombo</strong> app and its website. By creating an account or using Simamia
+            Chombo, you accept these terms, the <Link href={PRIVACY_PATH} className="font-semibold text-brand-dark hover:underline">Privacy Policy</Link> and the{" "}
+            <Link href={REFUND_PATH} className="font-semibold text-brand-dark hover:underline">Refund Policy</Link>.
+          </p>
+          <p className="mt-3">
+            The <LangLink lang="sw">Swahili version</LangLink> is the main version. This page is a summary in English.
+          </p>
+        </>
+      }
+    >
+      <Section title="Summary">
         <ul>
           <li>
             <strong>Who:</strong> you must be 18 or older and use Simamia Chombo for lawful business. Staff use it inside the
@@ -175,7 +192,7 @@ export default function TermsPage() {
           </li>
           <li>
             <strong>Refunds:</strong> first payment within {REFUND_DAYS} days, and our mistakes always. See the{" "}
-            <a href={REFUND_PATH}>refund policy</a>. AI tokens are not on sale yet.
+            <Link href={REFUND_PATH}>refund policy</Link>. AI tokens are not on sale yet.
           </li>
           <li>
             <strong>Contracts</strong> are between the boss and the customer. Simamia is not a party and never receives, holds or
@@ -196,10 +213,14 @@ export default function TermsPage() {
             total liability is capped at what your business paid us in the {LIABILITY_MONTHS} months before the event.
           </li>
           <li>
-            <strong>Ending and law:</strong> stop any time, or <a href={DELETION_PATH}>delete your account</a>. Tanzanian law
+            <strong>Ending and law:</strong> stop any time, or <Link href={DELETION_PATH}>delete your account</Link>. Tanzanian law
             applies. Talk to us first; after 30 days a dispute may go to a competent Tanzanian court.
           </li>
         </ul>
+      </Section>
+
+      <Section title="Contact">
+        <ContactCard />
       </Section>
     </LegalPage>
   );

@@ -1,28 +1,28 @@
-import type { Metadata } from "next";
-import { CONTACT_PHONE, ContactCard, LegalPage, PRICING_PATH, PRIVACY_PATH, Section, TERMS_PATH, WHATSAPP_URL } from "../_components/legal";
-import { MONTH_PRICE, REFUND_DAYS, REFUND_PAYOUT_DAYS, REFUND_REPLY_DAYS, TRIAL_DAYS, tsh } from "../_components/pricing-data";
+import Link from "../../_i18n/link";
+import { LangLink } from "../../_components/lang-switch";
+import { getLang, pageMeta } from "../../_i18n/server";
+import { CONTACT_PHONE, ContactCard, LegalPage, PRICING_PATH, PRIVACY_PATH, Section, TERMS_PATH, WHATSAPP_URL } from "../../_components/legal";
+import { MONTH_PRICE, REFUND_DAYS, REFUND_PAYOUT_DAYS, REFUND_REPLY_DAYS, TRIAL_DAYS, tsh } from "../../_components/pricing-data";
 
-export const metadata: Metadata = {
-  title: "Sera ya Kurudishiwa Pesa | Refund Policy",
-  description: `Malipo ya kwanza yanarudishwa ndani ya siku ${REFUND_DAYS}, na makosa yetu yanarudishwa daima. Jinsi ya kuomba kurudishiwa pesa ya Simamia Chombo.`,
-  alternates: { canonical: "/kurudishiwa-pesa" },
-};
+export const generateMetadata = () => pageMeta("/kurudishiwa-pesa", "Sera ya Kurudishiwa Pesa", "Malipo ya kwanza yanarudishwa ndani ya siku {days}, na makosa yetu yanarudishwa daima. Jinsi ya kuomba kurudishiwa pesa ya Simamia Chombo.", { days: REFUND_DAYS });
 
-export default function RefundPage() {
+export default async function RefundPage() {
+  return (await getLang()) === "en" ? <English /> : <Swahili />;
+}
+
+function Swahili() {
   return (
     <LegalPage
       title="Sera ya Kurudishiwa Pesa"
-      updated="Ilisasishwa / Last updated: 24 Desemba 2026"
+      updated="Ilisasishwa: 24 Desemba 2026"
       intro={
         <>
           <p>
             Sera hii inahusu malipo ya vifurushi vya <strong>Simamia Chombo</strong> ambayo boss analipa kwa Simamia.
             Haihusu malipo ya mkataba kati ya boss na mteja wake: hayo hayapiti kwetu.
           </p>
-          <p className="mt-3">
-            <a href="#english" className="font-semibold text-brand-dark hover:underline">
-              English summary below
-            </a>
+          <p id="english" className="mt-3 scroll-mt-24">
+            <LangLink lang="en">Read the English summary</LangLink>
           </p>
         </>
       }
@@ -32,7 +32,7 @@ export default function RefundPage() {
           <li>Kila biashara mpya inaanza na siku {TRIAL_DAYS} bure, bila kulipa chochote.</li>
           <li>
             Baada ya hapo unalipia kabla ya kutumia. Kwa mfano, mwezi 1 ni {tsh(MONTH_PRICE)}. Bei zote ziko kwenye{" "}
-            <a href={PRICING_PATH}>ukurasa wa bei</a>.
+            <Link href={PRICING_PATH}>ukurasa wa bei</Link>.
           </li>
           <li>Kifurushi hakijiongezi chenyewe. Hakuna makato bila wewe kulipa.</li>
         </ul>
@@ -96,14 +96,30 @@ export default function RefundPage() {
       <Section title="8. Wasiliana nasi">
         <ContactCard />
         <p>
-          Soma pia <a href={TERMS_PATH}>Masharti ya Huduma</a> na <a href={PRIVACY_PATH}>Sera ya Faragha</a>.
+          Soma pia <Link href={TERMS_PATH}>Masharti ya Huduma</Link> na <Link href={PRIVACY_PATH}>Sera ya Faragha</Link>.
         </p>
       </Section>
+    </LegalPage>
+  );
+}
 
-      <hr className="border-line" />
-
-      <Section id="english" title="Refund Policy (English summary)">
-        <p>The Swahili text above is the main version.</p>
+function English() {
+  return (
+    <LegalPage
+      title="Refund Policy"
+      updated="Last updated: 24 December 2026"
+      intro={
+        <>
+          <p>
+            This policy covers <strong>Simamia Chombo</strong> packages that a boss pays to Simamia.
+          </p>
+          <p className="mt-3">
+            The <LangLink lang="sw">Swahili version</LangLink> is the main version. This page is a summary in English.
+          </p>
+        </>
+      }
+    >
+      <Section title="Summary">
         <ul>
           <li>
             This policy covers Simamia Chombo packages paid to Simamia. It does not cover contract payments between a boss and
@@ -129,6 +145,10 @@ export default function RefundPage() {
             within {REFUND_PAYOUT_DAYS} working days, and we pay the sending fee.
           </li>
         </ul>
+      </Section>
+
+      <Section title="Contact">
+        <ContactCard />
       </Section>
     </LegalPage>
   );

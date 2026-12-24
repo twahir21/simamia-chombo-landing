@@ -1,16 +1,22 @@
+import { getT } from "../_i18n/server";
+import type { Msg } from "../_i18n/translate";
 import { MONTH_PRICE, REFUND_DAYS, TRIAL_DAYS, tsh } from "./pricing-data";
 import { Icon, SectionHeading, WHATSAPP_URL } from "./ui";
 
 // Answers describe what the product does today. Update them when a feature ships
 // (Android app, automatic mobile-money records, offline mode).
-const faqs = [
+const faqs: { q: Msg; a: Msg }[] = [
   {
     q: "Ni bei gani baada ya siku za bure?",
-    a: `Siku ${TRIAL_DAYS} za kwanza ni bure. Baada ya hapo ni ${tsh(MONTH_PRICE)} kwa mwezi, na kuna vifurushi vya siku, wiki, miezi 3, miezi 6 na mwaka. Malipo yako ya kwanza yanarudishwa yote ukiomba ndani ya siku ${REFUND_DAYS}.`,
+    a: "Siku {days} za kwanza ni bure. Baada ya hapo ni {price} kwa mwezi, na kuna vifurushi vya siku, wiki, miezi 3, miezi 6 na mwaka. Malipo yako ya kwanza yanarudishwa yote ukiomba ndani ya siku {refund}.",
   },
   {
     q: "Naweza kutumia simu au nahitaji kompyuta?",
     a: "Vyote viwili. Fungua Simamia Chombo kwenye kivinjari cha simu au kompyuta yako. App ya Android inakuja hivi karibuni.",
+  },
+  {
+    q: "App iko kwa lugha gani?",
+    a: "App iko kwa Kiswahili kwa sasa. Tovuti hii iko kwa Kiswahili na Kiingereza.",
   },
   {
     q: "Je, malipo ya Airtel Money au NMB yanajirekodi yenyewe?",
@@ -42,24 +48,25 @@ const faqs = [
   },
 ];
 
-export function Faq() {
+export async function Faq() {
+  const t = await getT();
   return (
-    <section id="maswali" aria-label="Maswali" className="scroll-mt-16 bg-canvas-2 py-20 sm:py-28">
+    <section id="maswali" aria-label={t("Maswali")} className="scroll-mt-16 bg-canvas-2 py-20 sm:py-28">
       <div className="mx-auto grid grid-cols-1 max-w-6xl gap-10 px-5 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
         <div className="max-lg:order-2 lg:sticky lg:top-32 lg:self-start">
-          <SectionHeading title="Hujapata jibu lako?" lead="Tuandikie, tutakusaidia." />
+          <SectionHeading title={t("Hujapata jibu lako?")} lead={t("Tuandikie, tutakusaidia.")} />
           <a
             href={WHATSAPP_URL}
             className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-brand-dark underline-offset-4 hover:underline"
           >
-            <Icon.Chat /> Uliza kwa WhatsApp
+            <Icon.Chat /> {t("Uliza kwa WhatsApp")}
           </a>
         </div>
         <div data-rows className="divide-y divide-line border-y border-line">
           {faqs.map((f, i) => (
             <details key={f.q} open={i === 0} className="faq group">
               <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-[17px] font-semibold hover:text-brand-dark [&::-webkit-details-marker]:hidden">
-                {f.q}
+                {t(f.q)}
                 <svg
                   viewBox="0 0 24 24"
                   className="size-5 shrink-0 text-brand-dark transition-transform group-open:rotate-180"
@@ -73,7 +80,7 @@ export function Faq() {
                   <path d="M6 9l6 6 6-6" />
                 </svg>
               </summary>
-              <p className="max-w-prose pb-5 leading-relaxed text-muted">{f.a}</p>
+              <p className="max-w-prose pb-5 leading-relaxed text-muted">{t(f.a, { days: TRIAL_DAYS, price: tsh(MONTH_PRICE), refund: REFUND_DAYS })}</p>
             </details>
           ))}
         </div>

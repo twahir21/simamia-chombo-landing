@@ -1,15 +1,20 @@
-import type { Metadata } from "next";
-import { CONTACT_EMAIL, ContactCard, LegalPage, PRIVACY_PATH, Section, WHATSAPP_URL } from "../_components/legal";
+import Link from "../../_i18n/link";
+import { LangLink } from "../../_components/lang-switch";
+import { getLang, pageMeta } from "../../_i18n/server";
+import { CONTACT_EMAIL, ContactCard, LegalPage, PRIVACY_PATH, Section, WHATSAPP_URL } from "../../_components/legal";
 
-export const metadata: Metadata = {
-  title: "Futa akaunti | Delete account",
-  description:
-    "Omba kufuta akaunti yako ya Simamia Chombo na taarifa zake. Request deletion of your Simamia Chombo account and data.",
-  alternates: { canonical: "/futa-akaunti" },
-};
+export const generateMetadata = () => pageMeta("/futa-akaunti", "Futa akaunti", "Omba kufuta akaunti yako ya Simamia Chombo na taarifa zake.");
 
-const SUBJECT = "Ombi la kufuta akaunti - Simamia Chombo";
-const BODY = [
+/** The request, ready to send by email or WhatsApp. */
+function requestLinks(subject: string, lines: string[]) {
+  const body = lines.join("\n");
+  return {
+    mailto: `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+    whatsapp: `${WHATSAPP_URL}?text=${encodeURIComponent(`${subject}\n\n${body}`)}`,
+  };
+}
+
+const SWAHILI_REQUEST = requestLinks("Ombi la kufuta akaunti - Simamia Chombo", [
   "Naomba kufuta akaunti yangu ya Simamia Chombo.",
   "",
   "Jina kamili:",
@@ -18,26 +23,35 @@ const BODY = [
   "Jina la biashara:",
   "Nafasi (boss / mfanyakazi):",
   "Futa: akaunti yote / taarifa fulani tu (eleza):",
-].join("\n");
+]);
+const ENGLISH_REQUEST = requestLinks("Account deletion request - Simamia Chombo", [
+  "Please delete my Simamia Chombo account.",
+  "",
+  "Full name:",
+  "Account email:",
+  "Account phone number:",
+  "Business name:",
+  "Role (boss / staff):",
+  "Delete: whole account / only some data (explain):",
+]);
 
-const MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(SUBJECT)}&body=${encodeURIComponent(BODY)}`;
-const WHATSAPP = `${WHATSAPP_URL}?text=${encodeURIComponent(`${SUBJECT}\n\n${BODY}`)}`;
+export default async function DeleteAccountPage() {
+  return (await getLang()) === "en" ? <English /> : <Swahili />;
+}
 
-export default function DeleteAccountPage() {
+function Swahili() {
   return (
     <LegalPage
       title="Futa akaunti ya Simamia Chombo"
-      updated="Ilisasishwa / Last updated: 23 Novemba 2026"
+      updated="Ilisasishwa: 23 Novemba 2026"
       intro={
         <>
           <p>
             Ukurasa huu unaeleza jinsi ya kuomba kufuta akaunti yako ya <strong>Simamia Chombo</strong> na taarifa
             zinazohusiana nayo. Huhitaji kuwa na app kwenye simu ili kuomba.
           </p>
-          <p className="mt-3">
-            <a href="#english" className="font-semibold text-brand-dark hover:underline">
-              English version below
-            </a>
+          <p id="english" className="mt-3 scroll-mt-24">
+            <LangLink lang="en">Read this page in English</LangLink>
           </p>
         </>
       }
@@ -53,13 +67,13 @@ export default function DeleteAccountPage() {
         </ol>
         <div className="flex flex-wrap gap-3 pt-2">
           <a
-            href={MAILTO}
+            href={SWAHILI_REQUEST.mailto}
             className="rounded-full bg-brand-dark px-5 py-2.5 font-semibold !text-white hover:!no-underline hover:bg-brand-deeper"
           >
             Tuma ombi kwa barua pepe
           </a>
           <a
-            href={WHATSAPP}
+            href={SWAHILI_REQUEST.whatsapp}
             className="rounded-full border border-brand-dark px-5 py-2.5 font-semibold hover:!no-underline hover:bg-brand-light"
           >
             Tuma ombi kwa WhatsApp
@@ -99,73 +113,84 @@ export default function DeleteAccountPage() {
       <Section title="Mawasiliano">
         <ContactCard />
         <p>
-          Soma pia <a href={PRIVACY_PATH}>Sera ya Faragha</a>.
+          Soma pia <Link href={PRIVACY_PATH}>Sera ya Faragha</Link>.
+        </p>
+      </Section>
+    </LegalPage>
+  );
+}
+
+function English() {
+  return (
+    <LegalPage
+      title="Delete your Simamia Chombo account"
+      updated="Last updated: 23 November 2026"
+      intro={
+        <>
+          <p>
+            This page explains how to request deletion of your <strong>Simamia Chombo</strong> account and the data linked to
+            it. You do not need the app on your phone to make a request.
+          </p>
+        </>
+      }
+    >
+      <Section title="How to request deletion">
+        <ol className="ml-5 list-decimal space-y-1.5">
+          <li>Send a request by email or WhatsApp from the email or phone number registered on the account.</li>
+          <li>Include your full name, account email, phone number, business name and role (boss or staff).</li>
+          <li>We verify that you own the account and reply within 7 days.</li>
+          <li>We delete the data within 30 days of verification.</li>
+        </ol>
+        <div className="flex flex-wrap gap-3 pt-2">
+          <a
+            href={ENGLISH_REQUEST.mailto}
+            className="rounded-full bg-brand-dark px-5 py-2.5 font-semibold !text-white hover:!no-underline hover:bg-brand-deeper"
+          >
+            Request by email
+          </a>
+          <a
+            href={ENGLISH_REQUEST.whatsapp}
+            className="rounded-full border border-brand-dark px-5 py-2.5 font-semibold hover:!no-underline hover:bg-brand-light"
+          >
+            Request by WhatsApp
+          </a>
+        </div>
+      </Section>
+
+      <Section title="What is deleted">
+        <ul>
+          <li>
+            <strong>Boss:</strong> the boss account, the business, all staff accounts, customers, guarantors, vehicles,
+            contracts, payments, payment accounts and audit log. Everything for that business is deleted.
+          </li>
+          <li>
+            <strong>Staff:</strong> your account (name, email, phone, password) is deleted. Business records you entered
+            (for example payments) stay with the boss as business records, without your personal details.
+          </li>
+          <li>
+            <strong>Customer or guarantor:</strong> ask the boss who registered you, or contact us directly and we will
+            contact the business.
+          </li>
+        </ul>
+      </Section>
+
+      <Section title="What is kept and for how long">
+        <p>
+          Encrypted backups expire on their own within 30 days after deletion. We may keep limited data only where the
+          law requires it.
+        </p>
+        <p>
+          You can also ask us to delete only some data (for example one customer) without deleting the whole account.
+          A boss can delete a customer or vehicle that has no contract directly in the app.
         </p>
       </Section>
 
-      <hr className="border-line" />
-
-      <div id="english" className="scroll-mt-24 space-y-10">
-        <h2 className="font-display text-3xl">Delete your account (English)</h2>
-
-        <Section title="How to request deletion">
-          <ol className="ml-5 list-decimal space-y-1.5">
-            <li>Send a request by email or WhatsApp from the email or phone number registered on the account.</li>
-            <li>Include your full name, account email, phone number, business name and role (boss or staff).</li>
-            <li>We verify that you own the account and reply within 7 days.</li>
-            <li>We delete the data within 30 days of verification.</li>
-          </ol>
-          <div className="flex flex-wrap gap-3 pt-2">
-            <a
-              href={MAILTO}
-              className="rounded-full bg-brand-dark px-5 py-2.5 font-semibold !text-white hover:!no-underline hover:bg-brand-deeper"
-            >
-              Request by email
-            </a>
-            <a
-              href={WHATSAPP}
-              className="rounded-full border border-brand-dark px-5 py-2.5 font-semibold hover:!no-underline hover:bg-brand-light"
-            >
-              Request by WhatsApp
-            </a>
-          </div>
-        </Section>
-
-        <Section title="What is deleted">
-          <ul>
-            <li>
-              <strong>Boss:</strong> the boss account, the business, all staff accounts, customers, guarantors, vehicles,
-              contracts, payments, payment accounts and audit log. Everything for that business is deleted.
-            </li>
-            <li>
-              <strong>Staff:</strong> your account (name, email, phone, password) is deleted. Business records you entered
-              (for example payments) stay with the boss as business records, without your personal details.
-            </li>
-            <li>
-              <strong>Customer or guarantor:</strong> ask the boss who registered you, or contact us directly and we will
-              contact the business.
-            </li>
-          </ul>
-        </Section>
-
-        <Section title="What is kept and for how long">
-          <p>
-            Encrypted backups expire on their own within 30 days after deletion. We may keep limited data only where the
-            law requires it.
-          </p>
-          <p>
-            You can also ask us to delete only some data (for example one customer) without deleting the whole account.
-            A boss can delete a customer or vehicle that has no contract directly in the app.
-          </p>
-        </Section>
-
-        <Section title="Contact">
-          <ContactCard />
-          <p>
-            See also the <a href={PRIVACY_PATH}>Privacy Policy</a>.
-          </p>
-        </Section>
-      </div>
+      <Section title="Contact">
+        <ContactCard />
+        <p>
+          See also the <Link href={PRIVACY_PATH}>Privacy Policy</Link>.
+        </p>
+      </Section>
     </LegalPage>
   );
 }

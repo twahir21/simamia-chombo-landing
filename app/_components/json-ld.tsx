@@ -1,3 +1,5 @@
+import { getT } from "../_i18n/server";
+import { localPath } from "../_i18n/translate";
 import { MONTH_PRICE } from "./pricing-data";
 import { APP_URL, CONTACT_EMAIL, CONTACT_PHONE_TEL, FEATURE_LINKS, SITE_URL } from "./ui";
 
@@ -12,7 +14,8 @@ function JsonLd({ data }: { data: object }) {
 }
 
 /** Home page: the site name Google shows, the company and the product. */
-export function HomeJsonLd() {
+export async function HomeJsonLd() {
+  const t = await getT();
   const publisher = { "@id": `${SITE_URL}/#organization` };
   return (
     <JsonLd
@@ -28,16 +31,16 @@ export function HomeJsonLd() {
             telephone: CONTACT_PHONE_TEL,
             address: { "@type": "PostalAddress", addressCountry: "TZ" },
           },
-          { "@type": "WebSite", name: "Simamia Chombo", url: `${SITE_URL}/`, inLanguage: "sw", publisher },
+          { "@type": "WebSite", name: "Simamia Chombo", url: `${SITE_URL}${localPath("/", t.lang)}`, inLanguage: t.lang, publisher },
           {
             "@type": "WebApplication",
             name: "Simamia Chombo",
             url: APP_URL,
-            description: "App ya mabosi wanaotoa pikipiki, bajaji na guta kwa mikataba ya malipo ya awamu.",
+            description: t("App ya mabosi wanaotoa pikipiki, bajaji na guta kwa mikataba ya malipo ya awamu."),
             applicationCategory: "BusinessApplication",
             operatingSystem: "Web",
             inLanguage: "sw",
-            offers: { "@type": "Offer", price: MONTH_PRICE, priceCurrency: "TZS", url: `${SITE_URL}/bei` },
+            offers: { "@type": "Offer", price: MONTH_PRICE, priceCurrency: "TZS", url: `${SITE_URL}${localPath("/bei", t.lang)}` },
             publisher,
           },
         ],
@@ -47,17 +50,18 @@ export function HomeJsonLd() {
 }
 
 /** Feature pages: the path Google can show in place of the URL. */
-export function FeatureBreadcrumbs({ href }: { href: (typeof FEATURE_LINKS)[number]["href"] }) {
+export async function FeatureBreadcrumbs({ href }: { href: (typeof FEATURE_LINKS)[number]["href"] }) {
+  const t = await getT();
   const items = [
     { name: "Simamia Chombo", path: "/" },
-    { name: "Huduma", path: "/huduma" },
-    { name: FEATURE_LINKS.find((l) => l.href === href)!.label, path: href },
+    { name: t("Huduma"), path: "/huduma" },
+    { name: t(FEATURE_LINKS.find((l) => l.href === href)!.label), path: href },
   ];
   return (
     <JsonLd
       data={{
         "@type": "BreadcrumbList",
-        itemListElement: items.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, item: `${SITE_URL}${x.path}` })),
+        itemListElement: items.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, item: `${SITE_URL}${localPath(x.path, t.lang)}` })),
       }}
     />
   );

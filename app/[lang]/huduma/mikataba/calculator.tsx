@@ -2,7 +2,9 @@
 
 import { useState, type CSSProperties } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { FREQ_LABEL, money, type Freq } from "../../_components/demo/state";
+import { useT } from "../../../_i18n/client";
+import type { Msg, T } from "../../../_i18n/translate";
+import { FREQ_LABEL, money, type Freq } from "../../../_components/demo/state";
 
 // Sensible instalment ranges for each frequency, in TSh.
 const RANGE: Record<Freq, { min: number; max: number; step: number; start: number }> = {
@@ -10,15 +12,15 @@ const RANGE: Record<Freq, { min: number; max: number; step: number; start: numbe
   weekly: { min: 30_000, max: 300_000, step: 5_000, start: 70_000 },
   monthly: { min: 100_000, max: 1_000_000, step: 10_000, start: 300_000 },
 };
-const UNIT: Record<Freq, string> = { daily: "siku", weekly: "wiki", monthly: "miezi" };
+const UNIT: Record<Freq, Msg> = { daily: "siku {n}", weekly: "wiki {n}", monthly: "miezi {n}" };
 
-function duration(days: number) {
+function duration(days: number, t: T) {
   const months = Math.round(days / 30.4);
-  if (months < 1) return `takriban siku ${days}`;
-  if (months < 12) return `takriban miezi ${months}`;
+  if (months < 1) return t("takriban siku {n}", { n: days });
+  if (months < 12) return t("takriban miezi {n}", { n: months });
   const years = Math.floor(months / 12);
   const rest = months % 12;
-  return `takriban mwaka ${years}${rest ? ` na miezi ${rest}` : ""}`;
+  return rest ? t("takriban mwaka {y} na miezi {m}", { y: years, m: rest }) : t("takriban mwaka {y}", { y: years });
 }
 
 function Slider({ id, label, value, min, max, step, onChange }: { id: string; label: string; value: number; min: number; max: number; step: number; onChange: (n: number) => void }) {
@@ -46,6 +48,7 @@ function Slider({ id, label, value, min, max, step, onChange }: { id: string; la
 
 /** Contract preview: count and length, with the same formula as the app (total ÷ instalment, rounded up). */
 export function Calculator() {
+  const t = useT();
   const [freq, setFreq] = useState<Freq>("daily");
   const [total, setTotal] = useState(2_400_000);
   const [installment, setInstallment] = useState(RANGE.daily.start);
@@ -55,8 +58,8 @@ export function Calculator() {
 
   return (
     <div className="w-full max-w-md rounded-[2rem] bg-white p-6 shadow-(--shadow-phone) sm:p-8">
-      <p className="font-display text-2xl">Panga mkataba wako</p>
-      <div role="group" aria-label="Njia ya kulipa" className="mt-5 grid grid-cols-3 rounded-full bg-canvas-2 p-1">
+      <p className="font-display text-2xl">{t("Panga mkataba wako")}</p>
+      <div role="group" aria-label={t("Njia ya kulipa")} className="mt-5 grid grid-cols-3 rounded-full bg-canvas-2 p-1">
         {(Object.keys(RANGE) as Freq[]).map((f) => (
           <button
             key={f}
@@ -66,18 +69,18 @@ export function Calculator() {
             className={`relative min-h-11 rounded-full text-sm font-semibold transition-colors ${freq === f ? "text-white" : "text-ink/75"}`}
           >
             {freq === f && <motion.span layoutId="njia" transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }} className="absolute inset-0 rounded-full bg-brand-dark" />}
-            <span className="relative">{FREQ_LABEL[f]}</span>
+            <span className="relative">{t(FREQ_LABEL[f])}</span>
           </button>
         ))}
       </div>
       <div className="mt-6 space-y-3">
-        <Slider id="jumla" label="Jumla ya mkataba" value={total} min={500_000} max={12_000_000} step={100_000} onChange={setTotal} />
-        <Slider id="awamu" label="Kila malipo" value={installment} {...RANGE[freq]} onChange={setInstallment} />
+        <Slider id="jumla" label={t("Jumla ya mkataba")} value={total} min={500_000} max={12_000_000} step={100_000} onChange={setTotal} />
+        <Slider id="awamu" label={t("Kila malipo")} value={installment} {...RANGE[freq]} onChange={setInstallment} />
       </div>
       <div className="mt-5 rounded-2xl bg-night p-5 text-white" aria-live="polite">
         <div className="flex items-end justify-between gap-3">
           <p>
-            <span className="block text-sm text-white/70">Malipo</span>
+            <span className="block text-sm text-white/70">{t("Malipo")}</span>
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.span
                 key={count}
@@ -92,11 +95,11 @@ export function Calculator() {
             </AnimatePresence>
           </p>
           <p className="pb-1 text-right text-[15px] leading-snug text-white/85">
-            {UNIT[freq]} {money(count)}
-            {(freq !== "monthly" || count > 12) && <span className="block">{duration(Math.round(days))}</span>}
+            {t(UNIT[freq], { n: money(count) })}
+            {(freq !== "monthly" || count > 12) && <span className="block">{duration(Math.round(days), t)}</span>}
           </p>
         </div>
-        {last !== installment && <p className="mt-3 border-t border-white/15 pt-3 text-sm text-white/75">Malipo ya mwisho yatakuwa TSh {money(last)}.</p>}
+        {last !== installment && <p className="mt-3 border-t border-white/15 pt-3 text-sm text-white/75">{t("Malipo ya mwisho yatakuwa TSh {amount}.", { amount: money(last) })}</p>}
       </div>
     </div>
   );

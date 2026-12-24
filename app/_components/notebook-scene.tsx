@@ -1,11 +1,13 @@
 "use client";
 
 import { useRef } from "react";
+import { useT } from "../_i18n/client";
+import type { Msg } from "../_i18n/translate";
 import { StaticPhone } from "./demo/static-phone";
 import type { DemoStart } from "./demo/state";
 import { sceneTimeline, useGsap } from "./scene";
 
-const LINES = [
+const LINES: { text: Msg; strike: boolean }[] = [
   { text: "Juma 10,000 — jumanne au jumatano?", strike: false },
   { text: "Neema alisema atalipa ijumaa…", strike: true },
   { text: "Baraka ?? simu haipatikani", strike: false },
@@ -30,33 +32,34 @@ function build({ q, root }: Parameters<Parameters<typeof useGsap>[1]>[0]) {
 
 /** The same customers, first in a notebook and then in the app. */
 export function NotebookScene() {
+  const t = useT();
   const ref = useRef<HTMLElement>(null);
   useGsap(ref, build);
   return (
-    <section ref={ref} aria-label="Kutoka daftari hadi app" className="scene bg-paper [--scene:320svh]">
+    <section ref={ref} aria-label={t("Kutoka daftari hadi app")} className="scene bg-paper [--scene:320svh]">
       <div className="scene-stage flex items-center short:pt-16 motion-reduce:pt-24">
         <div className="mx-auto grid grid-cols-1 w-full max-w-6xl gap-6 px-5 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16">
           <div className="grid motion-reduce:gap-8">
             <div data-before className="[grid-area:1/1] motion-reduce:[grid-area:auto]">
-              <h2 className="font-display text-[1.9rem] leading-[1.1] text-balance sm:text-5xl">Daftari halikuambii nani amechelewa.</h2>
-              <p className="mt-4 max-w-md text-[16px] leading-relaxed text-[#6b5f48] sm:text-lg">Unapiga simu, unahesabu kwa mkono, unasahau.</p>
+              <h2 className="font-display text-[1.9rem] leading-[1.1] text-balance sm:text-5xl">{t("Daftari halikuambii nani amechelewa.")}</h2>
+              <p className="mt-4 max-w-md text-[16px] leading-relaxed text-[#6b5f48] sm:text-lg">{t("Unapiga simu, unahesabu kwa mkono, unasahau.")}</p>
             </div>
             <div data-after className="[grid-area:1/1] motion-reduce:[grid-area:auto]">
               <h2 className="font-display text-[1.9rem] leading-[1.1] text-balance sm:text-5xl">
-                Simamia Chombo <span className="text-brand-dark">inakuambia.</span>
+                Simamia Chombo <span className="text-brand-dark">{t("inakuambia.")}</span>
               </h2>
-              <p className="mt-4 max-w-md text-[16px] leading-relaxed text-[#6b5f48] sm:text-lg">Wateja wale wale. Deni, hali na mdhamini wa kila mmoja, bila kupiga hesabu.</p>
+              <p className="mt-4 max-w-md text-[16px] leading-relaxed text-[#6b5f48] sm:text-lg">{t("Wateja wale wale. Deni, hali na mdhamini wa kila mmoja, bila kupiga hesabu.")}</p>
             </div>
           </div>
 
           <div className="grid h-[440px] place-items-center [perspective:1200px] motion-reduce:!h-auto motion-reduce:gap-10 sm:h-[620px] short:h-[342px] short:sm:h-[500px] short:max-lg:mt-0">
             <div data-book className="w-full max-w-md [grid-area:1/1] motion-reduce:[grid-area:auto]">
               <div className="ruled -rotate-2 rounded-r-2xl rounded-l-md border border-paper-line px-5 pb-10 pl-14 pt-6 short:max-sm:pb-5 short:max-sm:pt-4 shadow-[0_30px_60px_-30px_rgb(80_60_20/0.55)]">
-                <p className="font-semibold text-[#8a7a58]">Daftari la madeni</p>
+                <p className="font-semibold text-[#8a7a58]">{t("Daftari la madeni")}</p>
                 <ul className="mt-3 font-hand text-[1.4rem] leading-[2.25rem] short:max-sm:text-[1.05rem] short:max-sm:leading-[2.25rem] text-[#3b3a5a] sm:text-[1.7rem]">
                   {LINES.map((l) => (
                     <li key={l.text} data-line className="relative w-fit">
-                      {l.text}
+                      {t(l.text)}
                       {l.strike && <span data-cross aria-hidden="true" className="absolute inset-x-0 top-1/2 h-[2px] -rotate-1 bg-[#c2410c]/75" />}
                     </li>
                   ))}

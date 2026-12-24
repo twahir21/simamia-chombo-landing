@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { getT } from "../_i18n/server";
 import { PageHero } from "./page-hero";
 import { PageShell } from "./page-shell";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, WHATSAPP_URL } from "./ui";
@@ -52,14 +53,15 @@ export function Section({ id, title, children }: { id?: string; title: string; c
   );
 }
 
-export function ContactCard() {
+export async function ContactCard() {
+  const t = await getT();
   return (
     <ul className="!ml-0 space-y-1.5 rounded-2xl border border-line bg-canvas-2 p-5 [&_li]:!ml-0 [&_li]:!list-none">
       <li>
-        Barua pepe / Email: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+        {t("Barua pepe")}: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
       </li>
       <li>
-        Simu / Phone: <a href={`tel:${CONTACT_PHONE_TEL}`}>{CONTACT_PHONE}</a>
+        {t("Simu")}: <a href={`tel:${CONTACT_PHONE_TEL}`}>{CONTACT_PHONE}</a>
       </li>
       <li>
         WhatsApp: <a href={WHATSAPP_URL}>{CONTACT_PHONE}</a>

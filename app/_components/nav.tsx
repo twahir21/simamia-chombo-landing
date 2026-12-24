@@ -1,17 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePath, useT } from "../_i18n/client";
+import Link from "../_i18n/link";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
-import { FEATURE_LINKS, Icon, Logo, LOGIN_URL, NAV_LINKS, REGISTER_URL } from "./ui";
+import { FEATURE_LINKS, Icon, LOGIN_URL, NAV_LINKS, REGISTER_URL } from "./ui";
+import { LangSwitch } from "./lang-switch";
+import { LogoLink } from "./logo-link";
 import { getLenis } from "./smooth-scroll";
 
 type Open = "huduma" | "menu" | null;
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 export function Nav() {
-  const pathname = usePathname();
+  const t = useT();
+  const pathname = usePath();
   const { scrollY, scrollYProgress } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   // Remember the page a menu was opened on: following a link closes it by itself.
@@ -64,12 +67,10 @@ export function Nav() {
       style={{ viewTransitionName: "site-header" }}
       className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${solid ? "border-line bg-white" : "border-transparent"}`}
     >
-      <nav aria-label="Urambazaji mkuu" className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-        <Link href="/" aria-label="Simamia Chombo, ukurasa wa mwanzo" className="rounded-lg">
-          <Logo />
-        </Link>
+      <nav aria-label={t("Urambazaji mkuu")} className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+        <LogoLink size="lg" onNavigateTop={close} />
 
-        <ul className="hidden items-center gap-5 text-sm lg:flex">
+        <ul className="hidden items-center gap-5 text-sm xl:flex">
           <li>
             <button
               type="button"
@@ -78,37 +79,38 @@ export function Nav() {
               aria-controls="menyu-huduma"
               className={`flex min-h-11 cursor-pointer items-center gap-1 ${link(inFeatures)}`}
             >
-              Huduma
+              {t("Huduma")}
               <Icon.Down className={`size-3.5 transition-transform duration-300 ${open === "huduma" ? "rotate-180" : ""}`} />
             </button>
           </li>
           {NAV_LINKS.map((l) => (
             <li key={l.href}>
               <Link href={l.href} aria-current={pathname === l.href ? "page" : undefined} className={link(pathname === l.href)}>
-                {l.label}
+                {t(l.label)}
               </Link>
             </li>
           ))}
         </ul>
 
         <div className="flex items-center gap-1.5">
+          <LangSwitch />
           <a href={LOGIN_URL} className="hidden rounded-full px-4 py-2 text-sm font-medium text-ink/80 transition-colors hover:text-brand-dark sm:block">
-            Ingia
+            {t("Ingia")}
           </a>
           <motion.a
             href={REGISTER_URL}
             whileTap={{ scale: 0.96 }}
             className="inline-flex h-10 items-center rounded-full bg-brand-dark px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-deeper"
           >
-            Jaribu Bure
+            {t("Jaribu Bure")}
           </motion.a>
           <button
             type="button"
             onClick={() => toggle("menu")}
             aria-expanded={open === "menu"}
             aria-controls="menyu-simu"
-            aria-label={open === "menu" ? "Funga menyu" : "Fungua menyu"}
-            className="ml-1 grid size-11 place-items-center rounded-full text-ink hover:bg-canvas-2 lg:hidden"
+            aria-label={t(open === "menu" ? "Funga menyu" : "Fungua menyu")}
+            className="ml-1 grid size-11 place-items-center rounded-full text-ink hover:bg-canvas-2 xl:hidden"
           >
             <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               <motion.path initial={false} animate={{ d: open === "menu" ? "M6 6L18 18" : "M4 8L20 8" }} />
@@ -130,13 +132,13 @@ export function Nav() {
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)", transition: { duration: 0.2 } }}
             transition={{ duration: 0.45, ease: EASE }}
-            className="absolute inset-x-0 top-full hidden border-b border-line bg-white lg:block"
+            className="absolute inset-x-0 top-full hidden border-b border-line bg-white xl:block"
           >
             <div className="mx-auto grid max-w-6xl grid-cols-[1fr_2.6fr] gap-12 px-5 py-8">
               <div>
-                <p className="font-display text-2xl leading-tight">Kutoka kutoa chombo hadi deni kuisha</p>
+                <p className="font-display text-2xl leading-tight">{t("Kutoka kutoa chombo hadi deni kuisha")}</p>
                 <Link href="/huduma" onClick={close} className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-brand-dark hover:underline">
-                  Ona huduma zote <Icon.Arrow />
+                  {t("Ona huduma zote")} <Icon.Arrow />
                 </Link>
               </div>
               <ul className="grid grid-cols-3 gap-x-6 gap-y-1">
@@ -148,8 +150,8 @@ export function Nav() {
                       aria-current={pathname === l.href ? "page" : undefined}
                       className="block rounded-xl px-3 py-3 transition-colors hover:bg-brand-light aria-[current=page]:bg-brand-light"
                     >
-                      <span className="block font-semibold">{l.label}</span>
-                      <span className="mt-0.5 block text-sm text-muted">{l.hint}</span>
+                      <span className="block font-semibold">{t(l.label)}</span>
+                      <span className="mt-0.5 block text-sm text-muted">{t(l.hint)}</span>
                     </Link>
                   </li>
                 ))}
@@ -167,10 +169,10 @@ export function Nav() {
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)", transition: { duration: 0.2 } }}
             transition={{ duration: 0.5, ease: EASE }}
-            className="absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto bg-white px-5 pb-10 pt-4 lg:hidden"
+            className="absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto bg-white px-5 pb-10 pt-4 xl:hidden"
           >
             <ul>
-              {[{ href: "/huduma", label: "Huduma zote" }, ...NAV_LINKS, { href: "/mawasiliano", label: "Wasiliana nasi" }].map((l, i) => (
+              {([{ href: "/huduma", label: "Huduma zote" }, ...NAV_LINKS, { href: "/mawasiliano", label: "Wasiliana nasi" }] as const).map((l, i) => (
                 <motion.li key={l.href} initial={{ x: -18, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 0.45, delay: 0.08 + i * 0.035, ease: EASE }}>
                   <Link
                     href={l.href}
@@ -178,7 +180,7 @@ export function Nav() {
                     aria-current={pathname === l.href ? "page" : undefined}
                     className="flex min-h-13 items-center justify-between border-b border-line font-display text-xl aria-[current=page]:text-brand-dark"
                   >
-                    {l.label} <Icon.Arrow className="size-4 text-muted" />
+                    {t(l.label)} <Icon.Arrow className="size-4 text-muted" />
                   </Link>
                 </motion.li>
               ))}
@@ -187,13 +189,14 @@ export function Nav() {
               {FEATURE_LINKS.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} onClick={close} className="flex min-h-11 items-center text-[15px] font-medium text-ink/80 aria-[current=page]:text-brand-dark" aria-current={pathname === l.href ? "page" : undefined}>
-                    {l.label}
+                    {t(l.label)}
                   </Link>
                 </li>
               ))}
             </ul>
-            <a href={LOGIN_URL} className="mt-6 flex min-h-12 items-center justify-center rounded-full border border-line font-semibold">
-              Ingia kwenye akaunti
+            <LangSwitch full className="mt-6" />
+            <a href={LOGIN_URL} className="mt-3 flex min-h-12 items-center justify-center rounded-full border border-line font-semibold">
+              {t("Ingia kwenye akaunti")}
             </a>
           </motion.div>
         )}

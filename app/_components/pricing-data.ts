@@ -1,3 +1,5 @@
+import type { Msg } from "../_i18n/translate";
+
 /**
  * Prices and refund rules, one source for the landing page, /bei, /masharti and
  * /kurudishiwa-pesa. Same prices as Simamia App
@@ -6,7 +8,7 @@
 export const TRIAL_DAYS = 14;
 export const MONTH_PRICE = 10_000;
 
-export const PLANS: { name: string; days: number; price: number; saves?: number }[] = [
+export const PLANS: { name: Msg; days: number; price: number; saves?: number }[] = [
   { name: "Siku 1", days: 1, price: 500 },
   { name: "Wiki 1", days: 7, price: 3_000 },
   { name: "Mwezi 1", days: 30, price: MONTH_PRICE },

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { FEATURE_LINKS, NAV_LINKS, SITE_URL } from "./_components/ui";
+import { localPath, type Lang } from "./_i18n/translate";
 
 const PATHS = [
   "/",
@@ -14,5 +15,9 @@ const PATHS = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return PATHS.map((path) => ({ url: `${SITE_URL}${path === "/" ? "" : path}` }));
+  const url = (path: string, lang: Lang) => `${SITE_URL}${localPath(path, lang).replace(/^\/$/, "")}`;
+  return PATHS.flatMap((path) => {
+    const languages = { sw: url(path, "sw"), en: url(path, "en"), "x-default": url(path, "sw") };
+    return (["sw", "en"] as const).map((lang) => ({ url: url(path, lang), alternates: { languages } }));
+  });
 }

@@ -1,8 +1,9 @@
 "use client";
 
 import { useRef } from "react";
-import { sceneTimeline, useGsap } from "../../_components/scene";
-import { VehicleArt } from "../../_components/vehicle-art";
+import { useT } from "../../../_i18n/client";
+import { sceneTimeline, useGsap } from "../../../_components/scene";
+import { VehicleArt } from "../../../_components/vehicle-art";
 
 const KINDS = [
   { kind: "Pikipiki", plate: "MC 482 DKT", chassis: "ME4KC2…71" },
@@ -23,13 +24,14 @@ function build({ q, root }: Parameters<Parameters<typeof useGsap>[1]>[0]) {
 }
 
 export function Garage() {
+  const t = useT();
   const ref = useRef<HTMLElement>(null);
   useGsap(ref, build);
   return (
     <section ref={ref} aria-labelledby="aina" className="scene bg-white [--scene:300svh]">
       <div className="scene-stage flex flex-col justify-center gap-8 pt-16 lg:gap-16">
         <h2 id="aina" className="mx-auto w-full max-w-6xl px-5 font-display text-[1.9rem] leading-[1.1] text-balance sm:text-5xl">
-          Aina tatu za vyombo, orodha moja
+          {t("Aina tatu za vyombo, orodha moja")}
         </h2>
         <ul className="mx-auto grid grid-cols-1 w-full max-w-6xl gap-x-10 gap-y-3 px-5 lg:grid-cols-3">
           {KINDS.map((v) => (
@@ -41,7 +43,7 @@ export function Garage() {
                 </div>
               </div>
               <div data-tag className="lg:mt-6 lg:border-t-4 lg:border-ink lg:pt-5">
-                <p className="font-display text-xl sm:text-2xl">{v.kind}</p>
+                <p className="font-display text-xl sm:text-2xl">{t(v.kind)}</p>
                 <p className="mt-1 w-fit rounded-md border-2 border-ink bg-[#ffd84d] px-2 text-[15px] font-bold tabular-nums">{v.plate}</p>
                 <p className="mt-1.5 text-sm text-muted">Chassis {v.chassis}</p>
               </div>

@@ -2,6 +2,8 @@
 
 import { useEffect, useReducer, useRef, useState, useSyncExternalStore, type Dispatch, type ReactNode } from "react";
 import { AnimatePresence, motion, useInView } from "motion/react";
+import { useT } from "../../_i18n/client";
+import type { Msg } from "../../_i18n/translate";
 import { Icon } from "../ui";
 import { AppHeader, CurrentScreen, TabBar } from "./screens";
 import { initialState, reducer, type DemoAction, type DemoStart, type DemoState } from "./state";
@@ -9,7 +11,7 @@ import { initialState, reducer, type DemoAction, type DemoStart, type DemoState 
 /** The device around any screen. Content is laid out for a 300px-wide phone. */
 export function PhoneFrame({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`phone-frame relative w-[312px] shrink-0 rounded-[2.7rem] bg-[#10201d] p-1.5 shadow-(--shadow-phone) ${className}`}>
+    <div lang="sw" className={`phone-frame relative w-[312px] shrink-0 rounded-[2.7rem] bg-[#10201d] p-1.5 shadow-(--shadow-phone) ${className}`}>
       <div className="relative flex h-[610px] flex-col overflow-hidden rounded-[2.3rem] bg-canvas-2 text-ink">
         <div className="flex h-9 shrink-0 items-center justify-between bg-white px-6 text-[11px] font-semibold tabular-nums" aria-hidden="true">
           <span>9:41</span>
@@ -25,7 +27,7 @@ export function PhoneFrame({ children, className = "" }: { children: ReactNode; 
 }
 
 /** One step of an auto-play script: press the control with this data-tap, and say why. */
-export type Step = { tap: string; say: string; hold?: number };
+export type Step = { tap: string; say: Msg; hold?: number };
 
 function PhoneApp({ state, dispatch, scrollable }: { state: DemoState; dispatch: Dispatch<DemoAction>; scrollable: boolean }) {
   const key = state.stack.length ? JSON.stringify(state.stack.at(-1)) : state.tab;
@@ -109,6 +111,7 @@ const sleep = (ms: number, signal: AbortSignal) =>
  * It plays only while on screen, and never for visitors who asked for reduced motion.
  */
 export function DemoPhone({ script, start, tone = "dark" }: { script?: Step[]; start?: DemoStart; tone?: "dark" | "light" }) {
+  const t = useT();
   const [state, dispatch] = useReducer(reducer, start, initialState);
   const [wantsAuto, setWantsAuto] = useState(true);
   const [step, setStep] = useState(0);
@@ -181,7 +184,7 @@ export function DemoPhone({ script, start, tone = "dark" }: { script?: Step[]; s
   const text = tone === "light" ? "text-white/75" : "text-muted";
   return (
     <div className="flex w-[312px] max-w-full flex-col items-center">
-      <div ref={rootRef} role="group" aria-label="Demo ya Simamia Chombo. Takwimu ni za mfano." className="relative" onPointerDownCapture={takeOver} onKeyDownCapture={takeOver}>
+      <div ref={rootRef} role="group" aria-label={t("Demo ya Simamia Chombo. Takwimu ni za mfano.")} className="relative" onPointerDownCapture={takeOver} onKeyDownCapture={takeOver}>
         <PhoneFrame>
           <PhoneApp state={state} dispatch={dispatch} scrollable={!auto} />
         </PhoneFrame>
@@ -192,13 +195,13 @@ export function DemoPhone({ script, start, tone = "dark" }: { script?: Step[]; s
           <button
             type="button"
             onClick={() => setWantsAuto((v) => !v)}
-            aria-label={auto ? "Simamisha demo" : "Cheza demo yenyewe"}
+            aria-label={t(auto ? "Simamisha demo" : "Cheza demo yenyewe")}
             className={`grid size-11 shrink-0 place-items-center rounded-full border transition-colors ${tone === "light" ? "border-white/25 text-white hover:bg-white/10" : "border-line bg-white text-ink hover:border-brand/50"}`}
           >
             {auto ? <Icon.Pause /> : <Icon.Play />}
           </button>
         )}
-        <p>{auto && script ? script[step]?.say : "Bonyeza chochote kwenye simu. Takwimu ni za mfano."}</p>
+        <p>{t((auto && script?.[step]?.say) || "Bonyeza chochote kwenye simu. Takwimu ni za mfano.")}</p>
       </div>
     </div>
   );

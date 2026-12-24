@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import type { Msg } from "../_i18n/translate";
 import logo from "../../public/logo.webp";
 
 export const SITE_URL = "https://chombo.simamia.co.tz";
@@ -31,10 +32,10 @@ export const NAV_LINKS = [
   { href: "/maswali", label: "Maswali" },
 ] as const;
 
-export function Logo({ tone = "dark" }: { tone?: "dark" | "light" }) {
+export function Logo({ tone = "dark", size = "md" }: { tone?: "dark" | "light"; size?: "md" | "lg" }) {
   return (
     <span className="flex items-center gap-2.5">
-      <Image src={logo} alt="" width={36} height={36} className="size-9 rounded-[10px]" priority />
+      <Image src={logo} alt="" width={48} height={48} className={size === "lg" ? "size-11 rounded-xl lg:size-12" : "size-9 rounded-[10px]"} priority />
       <span className={`font-display text-[17px] max-[419px]:sr-only ${tone === "light" ? "text-white" : "text-ink"}`}>
         Simamia <span className={tone === "light" ? "text-brand-mint" : "text-brand"}>Chombo</span>
       </span>
@@ -44,7 +45,7 @@ export function Logo({ tone = "dark" }: { tone?: "dark" | "light" }) {
 
 export type Status = "ok" | "late" | "none" | "risk" | "done";
 
-export const STATUS: Record<Status, { label: string; className: string; dot: string }> = {
+export const STATUS: Record<Status, { label: Msg; className: string; dot: string }> = {
   ok: { label: "Analipa kwa wakati", className: "bg-ok-bg text-ok", dot: "bg-ok" },
   late: { label: "Amechelewa", className: "bg-late-bg text-late", dot: "bg-late" },
   none: { label: "Hajalipa kabisa", className: "bg-unpaid-bg text-unpaid", dot: "bg-unpaid" },

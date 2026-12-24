@@ -8,6 +8,7 @@ const PATHS = [
   ...FEATURE_LINKS.map((l) => l.href),
   ...NAV_LINKS.map((l) => l.href),
   ...MORE_LINKS.map((l) => l.href),
+  "/msaada",
   "/mawasiliano",
   "/sera-na-sheria",
   "/masharti",

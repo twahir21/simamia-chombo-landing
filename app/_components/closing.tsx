@@ -64,6 +64,7 @@ export async function Footer() {
             {[...NAV_LINKS, ...MORE_LINKS].map((l) => (
               <li key={l.href}><Link href={l.href} className="hover:text-brand-dark">{t(l.label)}</Link></li>
             ))}
+            <li><Link href="/msaada" className="hover:text-brand-dark">{t("Kituo cha msaada")}</Link></li>
             <li><Link href="/mawasiliano" className="hover:text-brand-dark">{t("Wasiliana nasi")}</Link></li>
           </ul>
         </nav>

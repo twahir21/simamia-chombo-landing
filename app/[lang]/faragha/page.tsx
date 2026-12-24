@@ -64,6 +64,10 @@ function Swahili() {
             usalama na uwajibikaji.
           </li>
           <li>
+            <strong>Maoni yako kuhusu app:</strong> ukitoa maoni, tunahifadhi nyota, maandishi yako, toleo la app na aina ya
+            simu au kivinjari, pamoja na jina lako na biashara yako.
+          </li>
+          <li>
             <strong>Malipo ya kifurushi chako:</strong> ukilipia Simamia Chombo, tunapokea jina la biashara, kifurushi, kiasi,
             tarehe, namba ya muamala na namba ya simu uliyolipia.
           </li>
@@ -83,6 +87,10 @@ function Swahili() {
           <li>Kuhifadhi nakala rudufu (backup) ili taarifa zisipotee.</li>
           <li>Kuthibitisha malipo ya kifurushi chako na kushughulikia maombi ya kurudishiwa pesa.</li>
           <li>Kujibu maombi yako ya msaada.</li>
+          <li>
+            Kurekebisha matatizo unayotueleza kwenye maoni, na kuwasiliana nawe kuhusu maoni hayo. Tunaonyesha maoni yako, jina
+            lako na jina la biashara kwenye tovuti ukiruhusu tu. Unaweza kuondoa ruhusa wakati wowote kwa kuwasiliana nasi.
+          </li>
         </ul>
         <p>Hatuuzi, hatukodishi wala hatutoi taarifa zako kwa ajili ya matangazo.</p>
         <p>
@@ -211,6 +219,10 @@ function English() {
             <strong>Audit log:</strong> who did what and when inside the business, for security and accountability.
           </li>
           <li>
+            <strong>Your feedback about the app:</strong> when you send feedback, we keep the stars, your comment, the app
+            version and the type of phone or browser, with your name and business.
+          </li>
+          <li>
             <strong>Your package payments:</strong> when you pay for Simamia Chombo we receive the business name, package,
             amount, date, transaction number and the phone number you paid from.
           </li>
@@ -229,6 +241,10 @@ function English() {
           <li>To keep backups so data is not lost.</li>
           <li>To confirm your package payments and handle refund requests.</li>
           <li>To answer your support requests.</li>
+          <li>
+            To fix the problems you describe in feedback and to contact you about them. We show your comment, your name and your
+            business name on the website only if you allow it. You can withdraw that permission at any time by contacting us.
+          </li>
         </ul>
         <p>We do not sell or rent your data, and we do not use it for advertising.</p>
         <p>

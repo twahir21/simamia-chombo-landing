@@ -506,4 +506,14 @@ export const EN = {
   "Omba kufuta akaunti yako ya Simamia Chombo na taarifa zake.": "Request deletion of your Simamia Chombo account and data.",
   "Masharti ya kutumia Simamia Chombo: akaunti, wafanyakazi, majaribio na malipo, mikataba na wateja, data zako na kusitisha akaunti.": "Terms for using Simamia Chombo: accounts, staff, trial and payment, customer contracts, your data and closing an account.",
   "Malipo ya kwanza yanarudishwa ndani ya siku {days}, na makosa yetu yanarudishwa daima. Jinsi ya kuomba kurudishiwa pesa ya Simamia Chombo.": "First payments are refunded within {days} days, and our mistakes always. How to ask for a Simamia Chombo refund.",
+
+  // Help center
+  "Kituo cha msaada": "Help center",
+  "Umekwama? Chagua unachohitaji, au ongea nasi moja kwa moja.": "Stuck? Choose what you need, or talk to us directly.",
+  "Pata msaada wa Simamia Chombo: jinsi ya kuanza, majibu ya maswali, WhatsApp na simu.": "Get help with Simamia Chombo: how to start, answers to questions, WhatsApp and phone.",
+  "Hatua za kuweka vyombo, wateja na mikataba yako ya kwanza.": "Steps to add your first vehicles, customers and contracts.",
+  "Majibu ya maswali yanayoulizwa mara nyingi.": "Answers to common questions.",
+  "WhatsApp, simu, barua pepe au ujumbe ulioandaliwa tayari.": "WhatsApp, phone, email or a ready-made message.",
+  "Ongea nasi sasa": "Talk to us now",
+  "Tuandikie WhatsApp": "Message us on WhatsApp",
 };

@@ -1,7 +1,7 @@
 import Link from "../../_i18n/link";
 import { LangLink } from "../../_components/lang-switch";
 import { getLang, pageMeta } from "../../_i18n/server";
-import { ContactCard, DELETION_PATH, LegalPage, Section } from "../../_components/legal";
+import { ContactCard, DELETION_PATH, LegalPage, PRIVACY_PATH, Section } from "../../_components/legal";
 
 export const generateMetadata = () => pageMeta("/faragha", "Sera ya Faragha", "Jinsi Simamia Chombo inavyokusanya, kutumia, kuhifadhi na kufuta taarifa.");
 
@@ -12,6 +12,7 @@ export default async function PrivacyPage() {
 function Swahili() {
   return (
     <LegalPage
+      path={PRIVACY_PATH}
       title="Sera ya Faragha"
       updated="Ilisasishwa: 24 Desemba 2026"
       intro={
@@ -164,6 +165,7 @@ function Swahili() {
 function English() {
   return (
     <LegalPage
+      path={PRIVACY_PATH}
       title="Privacy Policy"
       updated="Last updated: 24 December 2026"
       intro={

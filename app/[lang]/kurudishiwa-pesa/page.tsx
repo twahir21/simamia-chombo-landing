@@ -1,7 +1,7 @@
 import Link from "../../_i18n/link";
 import { LangLink } from "../../_components/lang-switch";
 import { getLang, pageMeta } from "../../_i18n/server";
-import { CONTACT_PHONE, ContactCard, LegalPage, PRICING_PATH, PRIVACY_PATH, Section, TERMS_PATH, WHATSAPP_URL } from "../../_components/legal";
+import { CONTACT_PHONE, ContactCard, LegalPage, PRICING_PATH, PRIVACY_PATH, REFUND_PATH, Section, TERMS_PATH, WHATSAPP_URL } from "../../_components/legal";
 import { MONTH_PRICE, REFUND_DAYS, REFUND_PAYOUT_DAYS, REFUND_REPLY_DAYS, TRIAL_DAYS, tsh } from "../../_components/pricing-data";
 
 export const generateMetadata = () => pageMeta("/kurudishiwa-pesa", "Sera ya Kurudishiwa Pesa", "Malipo ya kwanza yanarudishwa ndani ya siku {days}, na makosa yetu yanarudishwa daima. Jinsi ya kuomba kurudishiwa pesa ya Simamia Chombo.", { days: REFUND_DAYS });
@@ -13,6 +13,7 @@ export default async function RefundPage() {
 function Swahili() {
   return (
     <LegalPage
+      path={REFUND_PATH}
       title="Sera ya Kurudishiwa Pesa"
       updated="Ilisasishwa: 24 Desemba 2026"
       intro={
@@ -106,6 +107,7 @@ function Swahili() {
 function English() {
   return (
     <LegalPage
+      path={REFUND_PATH}
       title="Refund Policy"
       updated="Last updated: 24 December 2026"
       intro={

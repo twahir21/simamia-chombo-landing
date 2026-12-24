@@ -9,6 +9,7 @@ const PATHS = [
   ...NAV_LINKS.map((l) => l.href),
   ...MORE_LINKS.map((l) => l.href),
   "/mawasiliano",
+  "/sera-na-sheria",
   "/masharti",
   "/faragha",
   "/kurudishiwa-pesa",

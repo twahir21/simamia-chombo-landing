@@ -79,9 +79,7 @@ export async function Footer() {
           <p className="text-sm font-semibold">{t("Bei na sera")}</p>
           <ul className="mt-3 space-y-2 text-[15px] text-muted">
             <li><Link href="/bei" className="hover:text-brand-dark">{t("Bei")}</Link></li>
-            <li><Link href="/masharti" className="hover:text-brand-dark">{t("Masharti ya Huduma")}</Link></li>
-            <li><Link href="/faragha" className="hover:text-brand-dark">{t("Sera ya Faragha")}</Link></li>
-            <li><Link href="/kurudishiwa-pesa" className="hover:text-brand-dark">{t("Sera ya Kurudishiwa Pesa")}</Link></li>
+            <li><Link href="/sera-na-sheria" className="hover:text-brand-dark">{t("Sera na Sheria")}</Link></li>
           </ul>
         </nav>
       </div>

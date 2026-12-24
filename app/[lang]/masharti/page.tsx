@@ -1,7 +1,7 @@
 import Link from "../../_i18n/link";
 import { LangLink } from "../../_components/lang-switch";
 import { getLang, pageMeta } from "../../_i18n/server";
-import { ContactCard, DELETION_PATH, LegalPage, PRICING_PATH, PRIVACY_PATH, REFUND_PATH, Section } from "../../_components/legal";
+import { ContactCard, DELETION_PATH, LegalPage, PRICING_PATH, PRIVACY_PATH, REFUND_PATH, Section, TERMS_PATH } from "../../_components/legal";
 import { MONTH_PRICE, REFUND_DAYS, TRIAL_DAYS, tsh } from "../../_components/pricing-data";
 
 export const generateMetadata = () => pageMeta("/masharti", "Masharti ya Huduma", "Masharti ya kutumia Simamia Chombo: akaunti, wafanyakazi, majaribio na malipo, mikataba na wateja, data zako na kusitisha akaunti.");
@@ -16,6 +16,7 @@ export default async function TermsPage() {
 function Swahili() {
   return (
     <LegalPage
+      path={TERMS_PATH}
       title="Masharti ya Huduma"
       updated="Ilisasishwa: 24 Desemba 2026"
       intro={
@@ -160,6 +161,7 @@ function Swahili() {
 function English() {
   return (
     <LegalPage
+      path={TERMS_PATH}
       title="Terms of Service"
       updated="Last updated: 24 December 2026"
       intro={

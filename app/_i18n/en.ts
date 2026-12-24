@@ -81,6 +81,7 @@ export const EN = {
   "Masharti ya Huduma": "Terms of Service",
   "Sera ya Faragha": "Privacy Policy",
   "Sera ya Kurudishiwa Pesa": "Refund Policy",
+  "Sera na Sheria": "Policies and Terms",
   "© 2026 Simamia. Haki zote zimehifadhiwa.": "© 2026 Simamia. All rights reserved.",
   "Imetengenezwa na": "Built by",
 
@@ -496,6 +497,11 @@ export const EN = {
   "Rudi mwanzo": "Back to home",
 
   // Legal pages (the long texts are in each page)
+  "Masharti ya Huduma, Sera ya Faragha na Sera ya Kurudishiwa Pesa za Simamia Chombo, mahali pamoja.": "Simamia Chombo's Terms of Service, Privacy Policy and Refund Policy in one place.",
+  "Haki zako, taarifa zako na pesa yako. Chagua unachotaka kusoma.": "Your rights, your data and your money. Choose what you want to read.",
+  "Sheria za kutumia app: akaunti, malipo na mikataba yako.": "Rules for using the app: accounts, payments and your contracts.",
+  "Taarifa tunazohifadhi, tunavyozitumia na jinsi ya kuzifuta.": "The data we keep, how we use it and how to delete it.",
+  "Malipo ya kwanza yanarudishwa ukiomba ndani ya siku {days}.": "First payments are refunded if you ask within {days} days.",
   "Jinsi Simamia Chombo inavyokusanya, kutumia, kuhifadhi na kufuta taarifa.": "How Simamia Chombo collects, uses, stores and deletes data.",
   "Omba kufuta akaunti yako ya Simamia Chombo na taarifa zake.": "Request deletion of your Simamia Chombo account and data.",
   "Masharti ya kutumia Simamia Chombo: akaunti, wafanyakazi, majaribio na malipo, mikataba na wateja, data zako na kusitisha akaunti.": "Terms for using Simamia Chombo: accounts, staff, trial and payment, customer contracts, your data and closing an account.",

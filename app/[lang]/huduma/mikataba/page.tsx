@@ -16,6 +16,7 @@ const RULES: { q: Msg; a: Msg }[] = [
   { q: "Mteja akilipa nusu", a: "Nusu hiyo inapunguza deni. Kilichobaki kinaonekana kama kilichochelewa." },
   { q: "Mteja akilipa zaidi ya awamu moja", a: "Kiasi chote kinapunguza deni, na tarehe ya malipo yajayo inasogea mbele." },
   { q: "Mteja akikosa kipindi", a: "Kipindi kinahesabiwa kuwa kimekosa. Mfumo hauongezi faini." },
+  { q: "Ukikosea kuandika mkataba", a: "Boss anauhariri au kuusitisha kabla ya malipo ya kwanza. Kama tayari una malipo, anayafuta kwanza, kisha anayarekodi upya." },
   { q: "Deni likiisha", a: "Mkataba unakamilika wenyewe na chombo kinakuwa cha mteja." },
 ];
 

@@ -31,6 +31,18 @@ const faqs: { q: Msg; a: Msg }[] = [
     a: "Hapana. Mfanyakazi anaweza kurekodi malipo, lakini boss pekee ndiye anayeweza kuyabadilisha au kuyafuta.",
   },
   {
+    q: "Nimekosea kuandika mkataba. Naweza kuurekebisha?",
+    a: "Ndiyo, boss anaweza. Fungua mkataba na ubonyeze Hariri mkataba, au Sitisha mkataba kama haukutakiwa kuwepo. Kama tayari una malipo, futa malipo hayo kwanza, rekebisha mkataba, kisha uyarekodi upya.",
+  },
+  {
+    q: "Nitajuaje nani amebadilisha taarifa?",
+    a: "Boss anafungua Zaidi, kisha Kumbukumbu ya mabadiliko. Anaona nani alibadilisha au kufuta, lini, na taarifa ilikuwaje kabla.",
+  },
+  {
+    q: "Mfanyakazi akiacha kazi, nifanye nini?",
+    a: "Fungua Zaidi, kisha Wafanyakazi, na ubonyeze Ondoa mfanyakazi. Hataona tena taarifa za biashara yako. Malipo na mikataba aliyorekodi inabaki.",
+  },
+  {
     q: "Mabosi wengine wanaweza kuona wateja wangu?",
     a: "Hapana. Kila biashara imetengwa, na wanaoona taarifa zako ni wewe na wafanyakazi uliowaalika.",
   },
@@ -44,7 +56,7 @@ const faqs: { q: Msg; a: Msg }[] = [
   },
   {
     q: "Inafanya kazi bila intaneti?",
-    a: "Hapana, unahitaji intaneti kuona taarifa na kurekodi malipo.",
+    a: "Kwa sehemu. Kama app iko wazi na intaneti ikikatika, unaendelea kuona madeni, wateja na mikataba kama ilivyokuwa mara ya mwisho, pamoja na saa yake. Kuifungua upya kwenye kivinjari, kurekodi malipo na kubadilisha taarifa kunahitaji intaneti.",
   },
 ];
 

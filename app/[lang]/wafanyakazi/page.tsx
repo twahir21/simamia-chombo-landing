@@ -27,6 +27,21 @@ export default async function StaffPage() {
         </div>
       </section>
       <Roles />
+      <section aria-labelledby="udhibiti" className="bg-white py-20 sm:py-28">
+        <div className="mx-auto max-w-6xl px-5">
+          <h2 id="udhibiti" data-split className="max-w-3xl font-display text-[2rem] leading-[1.1] text-balance sm:text-5xl">{t("Unajua nani alifanya nini")}</h2>
+          <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <div data-reveal className="rounded-[2rem] bg-brand-light p-7 sm:p-10">
+              <h3 className="font-display text-2xl">{t("Kila mabadiliko yanaandikwa")}</h3>
+              <p className="mt-3 max-w-prose text-[17px] leading-relaxed text-ink/80">{t("Mtu akibadilisha au kufuta taarifa, boss anaona jina lake, saa, na taarifa ilivyokuwa kabla. Iko kwenye Zaidi, Kumbukumbu ya mabadiliko.")}</p>
+            </div>
+            <div data-reveal className="rounded-[2rem] bg-night p-7 text-white sm:p-10">
+              <h3 className="font-display text-2xl">{t("Akiacha kazi, mwondoe")}</h3>
+              <p className="mt-3 max-w-prose text-[17px] leading-relaxed text-white/80">{t("Bonyeza Ondoa mfanyakazi, naye hataona tena taarifa za biashara yako. Malipo na mikataba aliyorekodi inabaki kama ilivyo.")}</p>
+            </div>
+          </div>
+        </div>
+      </section>
       <FinalCta />
     </PageShell>
   );

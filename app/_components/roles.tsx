@@ -7,10 +7,11 @@ const rows: { action: Msg; staff: boolean }[] = [
   { action: "Kuunda mikataba", staff: true },
   { action: "Kurekodi malipo", staff: true },
   { action: "Kuona madeni na kutuma ukumbusho", staff: true },
-  { action: "Kuongeza wafanyakazi", staff: false },
+  { action: "Kuongeza na kuondoa wafanyakazi", staff: false },
   { action: "Kuweka namba za kupokea malipo", staff: false },
   { action: "Kubadilisha au kufuta malipo na mikataba", staff: false },
   { action: "Kuchukua chombo kutoka kwa mteja", staff: false },
+  { action: "Kuona kumbukumbu ya mabadiliko", staff: false },
 ];
 
 function Mark({ yes, label }: { yes: boolean; label: string }) {

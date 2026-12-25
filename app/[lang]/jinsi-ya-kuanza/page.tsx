@@ -51,6 +51,17 @@ export default async function StartPage() {
           </p>
         </div>
       </section>
+      <section aria-label={t("Data ya majaribio")} className="bg-white py-20 sm:py-28">
+        <div className="mx-auto max-w-6xl px-5">
+          <SectionHeading
+            title={t("Umejaribu kwa majina ya mfano?")}
+            lead={t("Boss anaweza kufuta data yote ya majaribio na kuanza na wateja halisi. Fungua Zaidi, kisha Futa data ya majaribio.")}
+          />
+          <p className="mt-8 max-w-2xl text-[17px] leading-relaxed">
+            {t("Wateja, vyombo, mikataba na malipo yote yanafutwa, na hayarudi. Akaunti yako, wafanyakazi na namba za malipo zinabaki. Unaweza kufanya hivi ndani ya siku 30 tangu uandike mkataba wa kwanza.")}
+          </p>
+        </div>
+      </section>
       <FinalCta />
     </PageShell>
   );

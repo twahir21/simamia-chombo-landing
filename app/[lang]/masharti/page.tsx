@@ -2,7 +2,7 @@ import Link from "../../_i18n/link";
 import { LangLink } from "../../_components/lang-switch";
 import { getLang, pageMeta } from "../../_i18n/server";
 import { ContactCard, DELETION_PATH, LegalPage, PRICING_PATH, PRIVACY_PATH, REFUND_PATH, Section, TERMS_PATH } from "../../_components/legal";
-import { MONTH_PRICE, REFUND_DAYS, TRIAL_DAYS, tsh } from "../../_components/pricing-data";
+import { FROM_PRICE, REFUND_DAYS, TRIAL_DAYS, tsh } from "../../_components/pricing-data";
 
 export const generateMetadata = () => pageMeta("/masharti", "Masharti ya Huduma", "Masharti ya kutumia Simamia Chombo: akaunti, wafanyakazi, majaribio na malipo, mikataba na wateja, data zako na kusitisha akaunti.");
 
@@ -18,7 +18,7 @@ function Swahili() {
     <LegalPage
       path={TERMS_PATH}
       title="Masharti ya Huduma"
-      updated="Ilisasishwa: 24 Desemba 2026"
+      updated="Ilisasishwa: 25 Desemba 2026"
       intro={
         <>
           <p>
@@ -62,7 +62,8 @@ function Swahili() {
         <ul>
           <li>Kila biashara mpya inapata siku {TRIAL_DAYS} za majaribio bure.</li>
           <li>
-            Baada ya hapo unalipia kifurushi kabla ya kutumia. Mwezi 1 ni {tsh(MONTH_PRICE)}. Bei zote ziko kwenye{" "}
+            Baada ya hapo unalipia kifurushi kabla ya kutumia. Bei ni kuanzia {tsh(FROM_PRICE)} kwa mwezi, kulingana na idadi ya
+            vyombo vilivyo kwa wateja siku unapolipia. Bei zote ziko kwenye{" "}
             <Link href={PRICING_PATH}>ukurasa wa bei</Link>.
           </li>
           <li>Kifurushi hakijiongezi chenyewe. Kinaanza timu yetu ikithibitisha malipo yako.</li>
@@ -163,7 +164,7 @@ function English() {
     <LegalPage
       path={TERMS_PATH}
       title="Terms of Service"
-      updated="Last updated: 24 December 2026"
+      updated="Last updated: 25 December 2026"
       intro={
         <>
           <p>
@@ -188,8 +189,8 @@ function English() {
             responsible for activity on your account and for the staff you invite.
           </li>
           <li>
-            <strong>Trial and payment:</strong> {TRIAL_DAYS} free days, then prepaid packages ({tsh(MONTH_PRICE)} for one month)
-            that never renew by themselves. A package starts once our team confirms your payment. New prices apply to future
+            <strong>Trial and payment:</strong> {TRIAL_DAYS} free days, then prepaid months from {tsh(FROM_PRICE)}, priced by
+            how many vehicles are with customers on the day you pay. They never renew by themselves. A package starts once our team confirms your payment. New prices apply to future
             payments only. If you do not pay, use may be paused until you do; we do not delete your data for that reason.
           </li>
           <li>

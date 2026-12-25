@@ -1,6 +1,6 @@
 import { getT } from "../_i18n/server";
 import { localPath } from "../_i18n/translate";
-import { MONTH_PRICE } from "./pricing-data";
+import { PRICE_TIERS } from "./pricing-data";
 import { APP_URL, CONTACT_EMAIL, CONTACT_PHONE_TEL, FEATURE_LINKS, SITE_URL } from "./ui";
 
 /** Structured data for search engines. State only what the site itself shows: no invented ratings. */
@@ -40,7 +40,7 @@ export async function HomeJsonLd() {
             applicationCategory: "BusinessApplication",
             operatingSystem: "Web",
             inLanguage: "sw",
-            offers: { "@type": "Offer", price: MONTH_PRICE, priceCurrency: "TZS", url: `${SITE_URL}${localPath("/bei", t.lang)}` },
+            offers: { "@type": "AggregateOffer", lowPrice: PRICE_TIERS[0].price, highPrice: PRICE_TIERS[PRICE_TIERS.length - 1].price, offerCount: PRICE_TIERS.length, priceCurrency: "TZS", url: `${SITE_URL}${localPath("/bei", t.lang)}` },
             publisher,
           },
         ],

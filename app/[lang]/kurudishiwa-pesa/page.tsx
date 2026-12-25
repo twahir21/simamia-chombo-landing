@@ -2,7 +2,7 @@ import Link from "../../_i18n/link";
 import { LangLink } from "../../_components/lang-switch";
 import { getLang, pageMeta } from "../../_i18n/server";
 import { CONTACT_PHONE, ContactCard, LegalPage, PRICING_PATH, PRIVACY_PATH, REFUND_PATH, Section, TERMS_PATH, WHATSAPP_URL } from "../../_components/legal";
-import { MONTH_PRICE, REFUND_DAYS, REFUND_PAYOUT_DAYS, REFUND_REPLY_DAYS, TRIAL_DAYS, tsh } from "../../_components/pricing-data";
+import { FROM_PRICE, REFUND_DAYS, REFUND_PAYOUT_DAYS, REFUND_REPLY_DAYS, TRIAL_DAYS, tsh } from "../../_components/pricing-data";
 
 export const generateMetadata = () => pageMeta("/kurudishiwa-pesa", "Sera ya Kurudishiwa Pesa", "Malipo ya kwanza yanarudishwa ndani ya siku {days}, na makosa yetu yanarudishwa daima. Jinsi ya kuomba kurudishiwa pesa ya Simamia Chombo.", { days: REFUND_DAYS });
 
@@ -15,7 +15,7 @@ function Swahili() {
     <LegalPage
       path={REFUND_PATH}
       title="Sera ya Kurudishiwa Pesa"
-      updated="Ilisasishwa: 24 Desemba 2026"
+      updated="Ilisasishwa: 25 Desemba 2026"
       intro={
         <>
           <p>
@@ -32,7 +32,8 @@ function Swahili() {
         <ul>
           <li>Kila biashara mpya inaanza na siku {TRIAL_DAYS} bure, bila kulipa chochote.</li>
           <li>
-            Baada ya hapo unalipia kabla ya kutumia. Kwa mfano, mwezi 1 ni {tsh(MONTH_PRICE)}. Bei zote ziko kwenye{" "}
+            Baada ya hapo unalipia kabla ya kutumia. Bei ni kuanzia {tsh(FROM_PRICE)} kwa mwezi, kulingana na idadi ya vyombo
+            vilivyo kwa wateja. Bei zote ziko kwenye{" "}
             <Link href={PRICING_PATH}>ukurasa wa bei</Link>.
           </li>
           <li>Kifurushi hakijiongezi chenyewe. Hakuna makato bila wewe kulipa.</li>
@@ -109,7 +110,7 @@ function English() {
     <LegalPage
       path={REFUND_PATH}
       title="Refund Policy"
-      updated="Last updated: 24 December 2026"
+      updated="Last updated: 25 December 2026"
       intro={
         <>
           <p>

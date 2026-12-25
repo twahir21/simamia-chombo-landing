@@ -1,7 +1,7 @@
 import { getT } from "../_i18n/server";
 import Link from "../_i18n/link";
 import { Cta } from "./motion-ui";
-import { MONTH_PRICE, TRIAL_DAYS, tsh } from "./pricing-data";
+import { FROM_PRICE, TRIAL_DAYS, tsh } from "./pricing-data";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, FEATURE_LINKS, Icon, LOGIN_URL, MORE_LINKS, NAV_LINKS, REGISTER_URL, WHATSAPP_URL } from "./ui";
 import { LogoLink } from "./logo-link";
 
@@ -19,7 +19,7 @@ export async function FinalCta() {
             {t("Weka daftari pembeni. Simamia vyombo vyako leo.")}
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-[17px] leading-relaxed text-white/70">
-            {t("Tumia siku {days} bure, kisha {price} kwa mwezi ukitaka kuendelea.", { days: TRIAL_DAYS, price: tsh(MONTH_PRICE) })}
+            {t("Tumia siku {days} bure, kisha kuanzia {price} kwa mwezi ukitaka kuendelea.", { days: TRIAL_DAYS, price: tsh(FROM_PRICE) })}
           </p>
           <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
             <Cta href={REGISTER_URL} variant="light">

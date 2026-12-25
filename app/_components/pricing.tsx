@@ -2,12 +2,13 @@ import { getT } from "../_i18n/server";
 import type { Msg } from "../_i18n/translate";
 import Link from "../_i18n/link";
 import { Cta } from "./motion-ui";
-import { AI_PACK, MONTH_AI_CREDITS, MONTH_PRICE, PLANS, REFUND_DAYS, TRIAL_DAYS, tsh } from "./pricing-data";
+import { AI_PACK, FROM_PRICE, MONTH_AI_CREDITS, PRICE_TIERS, REFUND_DAYS, TRIAL_DAYS, tsh } from "./pricing-data";
 import { Icon, REGISTER_URL, WHATSAPP_URL } from "./ui";
 
 const included: Msg[] = [
   "Vyombo, wateja na mikataba yote",
   "Wafanyakazi bila kikomo",
+  "Bima, LATRA, matengenezo na faida ya kila chombo",
   "Kurekodi malipo na kuona historia yote",
   "Hali ya kila mteja na deni lililobaki",
   "SMS za ukumbusho kutoka kwenye simu yako",
@@ -27,9 +28,9 @@ export async function Pricing() {
 
         <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-[1fr_1.15fr]">
           <div data-reveal className="flex flex-col rounded-2xl bg-night p-6 text-white sm:p-8">
-            <p className="font-semibold text-brand-mint">{t("Mwezi 1")}</p>
+            <p className="font-semibold text-brand-mint">{t("Kuanzia, kwa mwezi")}</p>
             <p className="mt-2 flex flex-wrap items-baseline gap-x-2 tabular-nums">
-              <span className="text-5xl font-bold">{tsh(MONTH_PRICE)}</span>
+              <span className="text-5xl font-bold">{tsh(FROM_PRICE)}</span>
             </p>
             <p className="mt-2 text-white/70">{t("Baada ya siku {days} za bure", { days: TRIAL_DAYS })}</p>
             <ul className="mb-8 mt-6 space-y-3">
@@ -46,21 +47,20 @@ export async function Pricing() {
           </div>
 
           <div className="rounded-2xl border border-line p-6 sm:p-8">
-            <h3 className="font-display text-xl">{t("Bei kwa muda")}</h3>
+            <h3 className="font-display text-xl">{t("Bei kwa mwezi")}</h3>
+            <p className="mt-2 leading-relaxed text-muted">{t("Unalipia vyombo vilivyo kwa wateja tu. Vilivyobaki kwako havihesabiwi.")}</p>
             <table className="mt-4 w-full text-left">
-              <caption className="sr-only">{t("Bei za vifurushi kwa muda")}</caption>
+              <caption className="sr-only">{t("Bei kwa mwezi kulingana na idadi ya vyombo")}</caption>
               <thead className="sr-only">
                 <tr>
-                  <th scope="col">{t("Muda")}</th>
-                  <th scope="col">{t("Unaokoa")}</th>
+                  <th scope="col">{t("Vyombo vilivyo kwa wateja")}</th>
                   <th scope="col">{t("Bei")}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
-                {PLANS.map((p) => (
+                {PRICE_TIERS.map((p) => (
                   <tr key={p.name}>
                     <th scope="row" className="py-3 font-medium">{t(p.name)}</th>
-                    <td className="px-2 py-3 text-sm text-ok">{p.saves ? t("Unaokoa {amount}", { amount: tsh(p.saves) }) : ""}</td>
                     <td className="whitespace-nowrap py-3 text-right font-bold tabular-nums">{tsh(p.price)}</td>
                   </tr>
                 ))}

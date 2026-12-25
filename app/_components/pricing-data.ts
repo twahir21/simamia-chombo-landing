@@ -2,20 +2,22 @@ import type { Msg } from "../_i18n/translate";
 
 /**
  * Prices and refund rules, one source for the landing page, /bei, /masharti and
- * /kurudishiwa-pesa. Same prices as Simamia App
- * (Simamia_App/website/const/packages.const.ts and refund.const.ts): change both.
+ * /kurudishiwa-pesa. The monthly prices are Simamia Chombo's own; the trial, the refund rules and
+ * the AI pack are the same as Simamia App (Simamia_App/website/const): change both.
  */
 export const TRIAL_DAYS = 14;
-export const MONTH_PRICE = 10_000;
 
-export const PLANS: { name: Msg; days: number; price: number; saves?: number }[] = [
-  { name: "Siku 1", days: 1, price: 500 },
-  { name: "Wiki 1", days: 7, price: 3_000 },
-  { name: "Mwezi 1", days: 30, price: MONTH_PRICE },
-  { name: "Miezi 3", days: 90, price: 28_000, saves: 3 * MONTH_PRICE - 28_000 },
-  { name: "Miezi 6", days: 180, price: 50_000, saves: 6 * MONTH_PRICE - 50_000 },
-  { name: "Mwaka 1", days: 365, price: 90_000, saves: 12 * MONTH_PRICE - 90_000 },
+/**
+ * Price of one month, by how many vehicles are with customers on the day of payment. The app shows the
+ * same numbers from the server (server/src/lib/const.ts, PRICE_TIERS): change both.
+ */
+export const PRICE_TIERS: { name: Msg; price: number }[] = [
+  { name: "Vyombo 1–3", price: 5_000 },
+  { name: "Vyombo 4–15", price: 10_000 },
+  { name: "Vyombo 16–40", price: 20_000 },
+  { name: "Vyombo 41 na zaidi", price: 40_000 },
 ];
+export const FROM_PRICE = PRICE_TIERS[0].price;
 
 /** AI is not built in Simamia Chombo yet, so these are shown as "coming soon" and cannot be bought. */
 export const AI_PACK = { credits: 500, price: 2_000 };

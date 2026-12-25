@@ -14,7 +14,7 @@ function Swahili() {
     <LegalPage
       path={PRIVACY_PATH}
       title="Sera ya Faragha"
-      updated="Ilisasishwa: 24 Desemba 2026"
+      updated="Ilisasishwa: 25 Desemba 2026"
       intro={
         <>
           <p>
@@ -50,6 +50,8 @@ function Swahili() {
           </li>
           <li>
             <strong>Vyombo:</strong> aina (pikipiki, bajaji, guta), aina/modeli, namba ya usajili na namba ya chasisi.
+            Ukipenda: bei uliyonunulia (boss pekee anaiona), tarehe za kuisha kwa bima, LATRA na nyaraka nyingine, na
+            kumbukumbu za service, matengenezo na ajali pamoja na gharama zake.
           </li>
           <li>
             <strong>Mikataba na malipo:</strong> kiasi, ratiba ya malipo, tarehe, njia ya malipo, namba ya muamala,
@@ -76,6 +78,10 @@ function Swahili() {
           <strong>Hatukusanyi:</strong> mahali ulipo (GPS), anwani zako za simu (contacts), picha, SMS zilizo kwenye simu yako, matangazo wala
           takwimu za kufuatilia (analytics/ads trackers). Hatuchakati malipo ya fedha ndani ya app; tunarekodi tu
           malipo yaliyofanyika nje ya app.
+        </p>
+        <p>
+          Ukiweka picha za vitambulisho kwenye PDF ya mkataba, zinatumika kwenye simu yako tu kutengeneza PDF hiyo.
+          Hazitumwi kwetu wala hazihifadhiwi kwenye app.
         </p>
       </Section>
 
@@ -175,7 +181,7 @@ function English() {
     <LegalPage
       path={PRIVACY_PATH}
       title="Privacy Policy"
-      updated="Last updated: 24 December 2026"
+      updated="Last updated: 25 December 2026"
       intro={
         <>
           <p>
@@ -206,7 +212,9 @@ function English() {
             guarantor location (optional) and notes.
           </li>
           <li>
-            <strong>Vehicles:</strong> type, make/model, plate number and chassis number.
+            <strong>Vehicles:</strong> type, make/model, plate number and chassis number. If you choose: the purchase
+            price (only the boss sees it), expiry dates of insurance, LATRA and other documents, and service, repair and
+            accident records with their costs.
           </li>
           <li>
             <strong>Contracts and payments:</strong> amounts, payment schedule, dates, payment method, transaction
@@ -230,6 +238,10 @@ function English() {
         <p>
           <strong>We do not collect:</strong> location (GPS), phone contacts, photos, the SMS messages on your phone, advertising IDs or
           analytics/ad trackers. The app does not process money; it only records payments made outside the app.
+        </p>
+        <p>
+          ID photos you add to a contract PDF are used only on your device to make that PDF. They are not sent to us or
+          kept in the app.
         </p>
       </Section>
 

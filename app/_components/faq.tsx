@@ -1,6 +1,6 @@
 import { getT } from "../_i18n/server";
 import type { Msg } from "../_i18n/translate";
-import { MONTH_PRICE, REFUND_DAYS, TRIAL_DAYS, tsh } from "./pricing-data";
+import { FROM_PRICE, REFUND_DAYS, TRIAL_DAYS, tsh } from "./pricing-data";
 import { Icon, SectionHeading, WHATSAPP_URL } from "./ui";
 
 // Answers describe what the product does today. Update them when a feature ships
@@ -8,7 +8,7 @@ import { Icon, SectionHeading, WHATSAPP_URL } from "./ui";
 const faqs: { q: Msg; a: Msg }[] = [
   {
     q: "Ni bei gani baada ya siku za bure?",
-    a: "Siku {days} za kwanza ni bure. Baada ya hapo ni {price} kwa mwezi, na kuna vifurushi vya siku, wiki, miezi 3, miezi 6 na mwaka. Malipo yako ya kwanza yanarudishwa yote ukiomba ndani ya siku {refund}.",
+    a: "Siku {days} za kwanza ni bure. Baada ya hapo ni kuanzia {price} kwa mwezi. Bei inategemea vyombo vingapi viko kwa wateja siku unapolipia. Malipo yako ya kwanza yanarudishwa yote ukiomba ndani ya siku {refund}.",
   },
   {
     q: "Naweza kutumia simu au nahitaji kompyuta?",
@@ -92,7 +92,7 @@ export async function Faq() {
                   <path d="M6 9l6 6 6-6" />
                 </svg>
               </summary>
-              <p className="max-w-prose pb-5 leading-relaxed text-muted">{t(f.a, { days: TRIAL_DAYS, price: tsh(MONTH_PRICE), refund: REFUND_DAYS })}</p>
+              <p className="max-w-prose pb-5 leading-relaxed text-muted">{t(f.a, { days: TRIAL_DAYS, price: tsh(FROM_PRICE), refund: REFUND_DAYS })}</p>
             </details>
           ))}
         </div>

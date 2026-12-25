@@ -3,7 +3,7 @@ import { getT } from "../_i18n/server";
 import { DemoPhone } from "./demo/phone";
 import { HERO_SCRIPT } from "./demo/scripts";
 import { Cta } from "./motion-ui";
-import { MONTH_PRICE, TRIAL_DAYS, tsh } from "./pricing-data";
+import { FROM_PRICE, TRIAL_DAYS, tsh } from "./pricing-data";
 import { Icon, REGISTER_URL } from "./ui";
 import { VehicleArt } from "./vehicle-art";
 
@@ -37,7 +37,7 @@ export async function Hero() {
             </Cta>
           </div>
           <p className="hero-rise mt-4 text-[15px] font-medium" style={delay(240)}>
-            {t("Kisha {price} kwa mwezi. Unalipia ukitaka kuendelea.", { price: tsh(MONTH_PRICE) })}
+            {t("Kisha kuanzia {price} kwa mwezi. Unalipia ukitaka kuendelea.", { price: tsh(FROM_PRICE) })}
           </p>
           <div className="mt-12 hidden items-end gap-8 lg:flex" aria-hidden="true">
             {(["Pikipiki", "Bajaji", "Guta"] as const).map((k, i) => (
